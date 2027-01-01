@@ -2,521 +2,217 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Little FC · Team Stats</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Little FC · 2025–26 Stats</title>
 <style>
-  :root {
-    --red: #e31b23;
-    --blue: #0e4a9e;
-    --blue-dark: #093570;
-    --ink: #10202e;
-    --muted: #5d7389;
-    --bg1: #f3f6fb;
-    --bg2: #e3ebf6;
-  }
-
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', system-ui, sans-serif; }
-
-  body {
-    background:
-      radial-gradient(circle at 12% 8%, rgba(227,27,35,.09), transparent 42%),
-      radial-gradient(circle at 88% 92%, rgba(14,74,158,.10), transparent 46%),
-      linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
-    min-height: 100vh;
-    padding: 2rem 1.25rem 3rem;
-    color: var(--ink);
-  }
-
-  .wrap { max-width: 1200px; margin: 0 auto; }
-  <header>
-    <div class="brand">
-      <img class="crest" src="logo.jpeg" alt="Little FC crest" style="width:80px;height:88px;object-fit:contain;flex-shrink:0;">
-      <div class="brand-text">
-        <h1><span class="little">LITTLE</span> <span class="fc">FC</span></h1>
-        <p>Team Stats Hub</p>
-      </div>
-    </div>
-    <div class="season">2025–26 Season</div>
-  </header>  
-  .brand-text h1 {
-    font-size: 2.1rem; font-weight: 900; letter-spacing: -.03em;
-    line-height: 1.05;
-  }
-  .brand-text h1 .little { color: var(--red); }
-  .brand-text h1 .fc { color: var(--blue); }
-  .brand-text p {
-    font-size: .85rem; color: var(--muted); font-weight: 600;
-    text-transform: uppercase; letter-spacing: .12em; margin-top: .3rem;
-  }
-
-  .season {
-    background: #fff; padding: .7rem 1.5rem; border-radius: 40px;
-    font-weight: 700; font-size: .95rem; color: var(--blue-dark);
-    border: 2px solid rgba(14,74,158,.14);
-    box-shadow: 0 6px 16px rgba(14,74,158,.08);
-    display: flex; align-items: center; gap: .6rem;
-  }
-  .season::before { content:"●"; color:#1fae6b; font-size:1.15rem; }
-
-  /* ---------- SECTION HEADERS ---------- */
-  .section { margin-bottom: 2.75rem; }
-  .section-head {
-    display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
-    margin-bottom: 1.2rem;
-  }
-  .section-head .num {
-    width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
-    background: linear-gradient(145deg, var(--red), #b8121a);
-    color: #fff; font-weight: 800; font-size: .95rem;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 14px rgba(227,27,35,.28);
-  }
-  .section-head h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; }
-  .section-head p {
-    color: var(--muted); font-size: .84rem; margin-left: auto;
-    background: rgba(255,255,255,.75); padding: .45rem .9rem;
-    border-radius: 30px; border: 1px solid #e2ebf5; font-weight: 500;
-  }
-
-  /* ---------- CARDS ---------- */
-  .card {
-    background: #fff; border-radius: 24px; padding: 1.35rem 1.5rem;
-    box-shadow: 0 14px 34px rgba(9, 35, 70, .07);
-    border: 1px solid rgba(255,255,255,.9);
-    position: relative; overflow: hidden;
-  }
-  .card::before {
-    content:""; position: absolute; inset: 0 0 auto 0; height: 4px;
-    background: linear-gradient(90deg, var(--red) 0 50%, var(--blue) 50% 100%);
-  }
-
-  /* ---------- 1. POINTS TABLE ---------- */
-  .points-table { width: 100%; border-collapse: collapse; }
-  .points-table th {
-    text-align: left; padding: .85rem .7rem .7rem;
-    font-size: .72rem; text-transform: uppercase; letter-spacing: .07em;
-    color: #7c93a8; font-weight: 700; border-bottom: 1px solid #e8eef5;
-    white-space: nowrap;
-  }
-  .points-table td {
-    padding: .85rem .7rem; border-bottom: 1px solid #f1f5fa;
-    font-weight: 500; font-size: .95rem;
-  }
-  .points-table tbody tr:last-child td { border-bottom: none; }
-  .points-table tbody tr:hover { background: #f9fbff; }
-
-  .player-cell { display: flex; align-items: center; gap: .75rem; font-weight: 700; }
-  .avatar {
-    width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: .78rem; color: #fff;
-    background: linear-gradient(145deg, var(--blue), var(--blue-dark));
-    box-shadow: 0 4px 10px rgba(14,74,158,.25);
-  }
-  .avatar.gk { background: linear-gradient(145deg, #f5a623, #d4820a); box-shadow: 0 4px 10px rgba(212,130,10,.25); }
-
-  .pos-tag {
-    font-size: .66rem; font-weight: 800; letter-spacing: .06em;
-    padding: .25rem .6rem; border-radius: 20px; text-transform: uppercase;
-  }
-  .pos-gk { background: #fff1d6; color: #96650a; }
-  .pos-out { background: #e6effb; color: var(--blue-dark); }
-
-  .pts-badge {
-    display: inline-block; min-width: 62px; text-align: center;
-    background: linear-gradient(145deg, var(--blue), var(--blue-dark));
-    color: #fff; padding: .35rem .95rem; border-radius: 30px;
-    font-weight: 800; font-size: .9rem;
-    box-shadow: 0 5px 12px rgba(14,74,158,.22);
-  }
-  .pts-badge.negative { background: linear-gradient(145deg, #d33a2a, #a82417); box-shadow: 0 5px 12px rgba(168,36,23,.22); }
-  .pts-badge.top { background: linear-gradient(145deg, var(--red), #b8121a); box-shadow: 0 5px 12px rgba(227,27,35,.25); }
-
-  .rank {
-    font-size: .75rem; font-weight: 800; color: #9db0c2;
-    min-width: 18px; display: inline-block;
-  }
-
-  /* ---------- 2. MATCH LOG ---------- */
-  .record-strip {
-    display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.1rem;
-  }
-  .rec-chip {
-    font-size: .8rem; font-weight: 700; padding: .4rem .9rem;
-    border-radius: 30px; background: #f2f6fb; color: #46607a;
-    border: 1px solid #e4edf6;
-  }
-  .rec-chip b { color: var(--ink); }
-
-  .match-list { display: flex; flex-direction: column; gap: .7rem; }
-  .match-row {
-    display: flex; align-items: center; gap: .95rem;
-    padding: .85rem 1rem; border-radius: 16px;
-    background: #f8fbfe; border: 1px solid #eaf1f8;
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .match-row:hover { transform: translateX(3px); box-shadow: 0 6px 16px rgba(9,35,70,.06); }
-
-  .result-pill {
-    width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: .9rem; color: #fff;
-  }
-  .res-win { background: linear-gradient(145deg, #26b06f, #17864f); }
-  .res-loss { background: linear-gradient(145deg, var(--red), #b8121a); }
-  .res-draw { background: linear-gradient(145deg, #8fa1b2, #6d8091); }
-
-  .match-teams { flex: 1; font-weight: 700; font-size: .98rem; }
-  .match-teams .opp { color: var(--muted); font-weight: 500; }
-  .match-teams .sub { display: block; font-size: .76rem; color: #93a8bb; font-weight: 500; margin-top: .12rem; }
-
-  .score {
-    font-weight: 900; font-size: 1.05rem; letter-spacing: .02em;
-    background: #fff; padding: .38rem 1rem; border-radius: 30px;
-    border: 1.5px solid #e2ebf5; white-space: nowrap;
-  }
-  .score.win-border { border-color: #b8e6cf; color: #12744a; }
-  .score.loss-border { border-color: #f6c9c4; color: #a82417; }
-
-  /* ---------- 3. G/A PER MATCH ---------- */
-  .match-ga {
-    margin-bottom: .9rem; padding: .95rem 1.05rem;
-    border-radius: 16px; background: #f8fbfe; border: 1px solid #eaf1f8;
-  }
-  .match-ga:last-child { margin-bottom: 0; }
-  .match-ga-head {
-    display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
-    margin-bottom: .6rem;
-  }
-  .opp-badge {
-    background: linear-gradient(145deg, var(--blue), var(--blue-dark));
-    color: #fff; font-weight: 800; font-size: .76rem;
-    padding: .28rem .8rem; border-radius: 20px; letter-spacing: .02em;
-  }
-  .score-small { font-weight: 800; font-size: .9rem; color: #1b2e3d; }
-
-  .ga-line { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .ga-chip {
-    background: #fff; border: 1px solid #e2ecf7;
-    padding: .42rem .9rem; border-radius: 30px;
-    font-size: .87rem; font-weight: 500; color: #1b3a4f;
-    display: flex; align-items: center; gap: .4rem;
-  }
-  .ga-chip b { font-weight: 800; color: var(--ink); }
-  .ga-chip .g { color: #12744a; font-weight: 800; }
-  .ga-chip .a { color: #a86a00; font-weight: 800; }
-  .no-ga { color: #93a8bb; font-size: .84rem; font-style: italic; }
-
-  /* ---------- FOOTER ---------- */
-  footer {
-    display: flex; align-items: center; justify-content: center; gap: .5rem;
-    color: #8ba0b4; font-size: .8rem; font-weight: 500;
-    margin-top: 2.25rem; letter-spacing: .02em;
-  }
-
-  @media (max-width: 760px) {
-    .points-table th:nth-child(3), .points-table td:nth-child(3),
-    .points-table th:nth-child(4), .points-table td:nth-child(4) { display: none; }
-  }
-  @media (max-width: 560px) {
-    body { padding: 1.4rem .9rem 2.5rem; }
-    .brand-text h1 { font-size: 1.65rem; }
-    .crest-wrap { width: 58px; height: 62px; }
-    .section-head p { margin-left: 0; }
-    .pts-badge { min-width: 52px; }
-  }
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:linear-gradient(160deg,#f3f6fb,#e3ebf6);min-height:100vh;padding:1.5rem 1rem 2.5rem;color:#10202e}
+.wrap{max-width:1150px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.brand{display:flex;align-items:center;gap:.9rem}
+.crest{width:72px;height:80px;object-fit:contain;flex-shrink:0;border-radius:8px}
+h1{font-size:1.9rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+h1 .r{color:#e31b23}h1 .b{color:#0e4a9e}
+.sub{font-size:.72rem;color:#5d7389;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-top:.25rem}
+.season{background:#fff;padding:.6rem 1.3rem;border-radius:40px;font-weight:800;font-size:.9rem;color:#093570;border:2px solid rgba(14,74,158,.14)}
+.season::before{content:"●";color:#1fae6b;margin-right:.45rem}
+.legend{background:#fff;border-radius:18px;padding:.9rem 1.1rem;margin-bottom:1.25rem;border:1px solid #e4edf6;font-size:.83rem;color:#3c546a;line-height:1.8}
+.legend b{color:#10202e}
+.pill{display:inline-block;font-size:.68rem;font-weight:800;padding:.1rem .45rem;border-radius:20px;margin:0 .1rem}
+.p1{background:#fde8e8;color:#b8121a}.p2{background:#fff1d6;color:#96650a}.p3{background:#e6effb;color:#093570}
+.s{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:#0e4a9e;color:#fff;font-size:.66rem;font-weight:900;vertical-align:middle}
+.sec{margin-bottom:2.2rem}
+.shead{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem}
+.num{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.shead p{color:#5d7389;font-size:.8rem;margin-left:auto;background:rgba(255,255,255,.75);padding:.4rem .85rem;border-radius:30px;border:1px solid #e2ebf5;font-weight:500}
+.card{background:#fff;border-radius:22px;padding:1.2rem 1.3rem;box-shadow:0 12px 30px rgba(9,35,70,.07);border:1px solid rgba(255,255,255,.9);position:relative;overflow:hidden;margin-bottom:1.1rem}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e31b23 0 50%,#0e4a9e 50% 100%)}
+.subhead{display:flex;align-items:center;gap:.55rem;font-size:1rem;font-weight:800;margin-bottom:.8rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#0e4a9e;box-shadow:0 0 0 4px rgba(14,74,158,.12)}
+.dot.g{background:#d4820a;box-shadow:0 0 0 4px rgba(212,130,10,.15)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:.65rem .6rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:#7c93a8;font-weight:700;border-bottom:1px solid #e8eef5;white-space:nowrap}
+td{padding:.75rem .6rem;border-bottom:1px solid #f1f5fa;font-weight:500;font-size:.9rem}
+tr:last-child td{border-bottom:none}
+.pc{display:flex;align-items:center;gap:.55rem;font-weight:700;flex-wrap:wrap}
+.av{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;color:#fff;background:linear-gradient(145deg,#0e4a9e,#093570)}
+.av.g{background:linear-gradient(145deg,#f5a623,#d4820a)}
+.av.l{background:linear-gradient(145deg,#9fb0c0,#7b8d9e)}
+.pos{font-size:.64rem;font-weight:800;padding:.2rem .5rem;border-radius:20px;background:#e6effb;color:#093570;text-transform:uppercase;white-space:nowrap}
+.pos.g{background:#fff1d6;color:#96650a}
+.tl{font-size:.62rem;font-weight:800;padding:.15rem .4rem;border-radius:20px;background:#fde8e8;color:#b8121a}
+.tn{font-size:.62rem;font-weight:800;padding:.15rem .4rem;border-radius:20px;background:#fff1d6;color:#96650a}
+.badge{display:inline-block;min-width:50px;text-align:center;background:linear-gradient(145deg,#0e4a9e,#093570);color:#fff;padding:.28rem .8rem;border-radius:30px;font-weight:800;font-size:.85rem}
+.badge.neg{background:linear-gradient(145deg,#d33a2a,#a82417)}
+.badge.top{background:linear-gradient(145deg,#e31b23,#b8121a)}
+.badge.gold{background:linear-gradient(145deg,#f5a623,#d4820a)}
+.badge.z{background:#e8eef5;color:#7c93a8}
+.rk{font-size:.72rem;font-weight:800;color:#9db0c2;min-width:15px}
+.strip{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{font-size:.78rem;font-weight:700;padding:.35rem .85rem;border-radius:30px;background:#f2f6fb;color:#46607a;border:1px solid #e4edf6}
+.mlist{display:flex;flex-direction:column;gap:.6rem}
+.mrow{display:flex;align-items:center;gap:.85rem;padding:.8rem .95rem;border-radius:15px;background:#f8fbfe;border:1px solid #eaf1f8}
+.rp{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;color:#fff}
+.w{background:linear-gradient(145deg,#26b06f,#17864f)}.l{background:linear-gradient(145deg,#e31b23,#b8121a)}
+.mt{flex:1;font-weight:700;font-size:.92rem}
+.mt .op{color:#5d7389;font-weight:500}
+.mt .sb{display:block;font-size:.72rem;color:#93a8bb;font-weight:500;margin-top:.1rem}
+.sc{font-weight:900;font-size:1rem;background:#fff;padding:.3rem .9rem;border-radius:30px;border:1.5px solid #e2ebf5;white-space:nowrap}
+.sc.wb{border-color:#b8e6cf;color:#12744a}.sc.lb{border-color:#f6c9c4;color:#a82417}
+.mga{margin-bottom:.75rem;padding:.85rem 1rem;border-radius:15px;background:#f8fbfe;border:1px solid #eaf1f8}
+.mga:last-child{margin-bottom:0}
+.mgh{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.5rem}
+.ob{background:linear-gradient(145deg,#0e4a9e,#093570);color:#fff;font-weight:800;font-size:.72rem;padding:.22rem .7rem;border-radius:20px}
+.ss{font-weight:800;font-size:.85rem}
+.gl{display:flex;flex-wrap:wrap;gap:.4rem}
+.gc{background:#fff;border:1px solid #e2ecf7;padding:.35rem .8rem;border-radius:30px;font-size:.82rem;font-weight:500;color:#1b3a4f}
+.gc b{font-weight:800;color:#10202e}
+.gc .g{color:#12744a;font-weight:800}.gc .a{color:#a86a00;font-weight:800}
+.gc.og{background:#fff5f5;border-color:#f6d0d0;color:#a82417;font-style:italic}
+.gc.og b{color:#a82417}
+footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-top:1.5rem}
+@media(max-width:700px){body{padding:1.2rem .8rem 2rem}h1{font-size:1.5rem}.crest{width:54px;height:60px}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ================= HEADER ================= -->
-  <header>
-    <div class="brand">
-      <div class="crest-wrap" aria-label="Little FC crest">
-        <!-- Little FC logo recreated in SVG -->
-        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <clipPath id="shield">
-              <path d="M100 8 C 74 20, 44 22, 20 20 C 18 96, 26 150, 100 212 C 174 150, 182 96, 180 20 C 156 22, 126 20, 100 8 Z"/>
-            </clipPath>
-          </defs>
-          <!-- white outer border -->
-          <path d="M100 6 C 73 19, 42 21, 17 19 C 15 98, 24 153, 100 217 C 176 153, 185 98, 183 19 C 158 21, 127 19, 100 6 Z"
-                fill="#ffffff"/>
-          <!-- blue inner frame -->
-          <path d="M100 14 C 75 26, 47 28, 25 26 C 23 96, 31 147, 100 207 C 169 147, 177 96, 175 26 C 153 28, 125 26, 100 14 Z"
-                fill="#0e4a9e"/>
-          <!-- clipped shield content -->
-          <g clip-path="url(#shield)">
-            <!-- top red half -->
-            <rect x="0" y="0" width="200" height="106" fill="#e31b23"/>
-            <!-- bottom blue half -->
-            <rect x="0" y="106" width="200" height="120" fill="#0e4a9e"/>
-            <!-- LITTLE arc text -->
-            <text x="100" y="68" text-anchor="middle" fill="#ffffff"
-                  font-family="Inter, Arial, sans-serif" font-weight="900"
-                  font-size="30" letter-spacing="4">LITTLE</text>
-            <!-- football -->
-            <g transform="translate(100 112)">
-              <circle r="26" fill="#ffffff" stroke="#111" stroke-width="3"/>
-              <polygon points="0,-13 12,-4 8,10 -8,10 -12,-4" fill="#111"/>
-              <line x1="0" y1="-13" x2="0" y2="-26" stroke="#111" stroke-width="3"/>
-              <line x1="12" y1="-4" x2="24" y2="-8" stroke="#111" stroke-width="3"/>
-              <line x1="8" y1="10" x2="16" y2="20" stroke="#111" stroke-width="3"/>
-              <line x1="-8" y1="10" x2="-16" y2="20" stroke="#111" stroke-width="3"/>
-              <line x1="-12" y1="-4" x2="-24" y2="-8" stroke="#111" stroke-width="3"/>
-            </g>
-            <!-- FC -->
-            <text x="100" y="166" text-anchor="middle" fill="#ffffff"
-                  font-family="Inter, Arial, sans-serif" font-weight="900"
-                  font-size="58" letter-spacing="1">FC</text>
-            <!-- bottom ribbon notch -->
-            <path d="M74 196 L100 176 L126 196 L126 214 L100 194 L74 214 Z" fill="#cfe0f5"/>
-          </g>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <h1><span class="little">LITTLE</span> <span class="fc">FC</span></h1>
-        <p>Team Stats Hub</p>
-      </div>
+<header>
+  <div class="brand">
+    <img class="crest" src="logo.jpeg" alt="Little FC crest">
+    <div>
+      <h1><span class="r">LITTLE</span> <span class="b">FC</span></h1>
+      <div class="sub">Team Stats Hub</div>
     </div>
-    <div class="season">2024–25 Season</div>
-  </header>
+  </div>
+  <div class="season">2025–26 Season</div>
+</header>
 
-  <!-- ================= 1. POINTS ================= -->
-  <section class="section">
-    <div class="section-head">
-      <div class="num">1</div>
-      <h2>Player Points</h2>
-      <p>Goal = 1 pt · Assist = 1 pt · GK: clean sheet = +8 · conceded = −0.5</p>
-    </div>
-    <div class="card">
-      <table class="points-table">
-        <thead>
-          <tr>
-            <th>Player</th>
-            <th>Position</th>
-            <th>Goals</th>
-            <th>Assists</th>
-            <th>Clean sheets</th>
-            <th>Conceded</th>
-            <th>Points</th>
-          </tr>
-        </thead>
-        <tbody id="pointsBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- ================= 2. MATCH LOG ================= -->
-  <section class="section">
-    <div class="section-head">
-      <div class="num">2</div>
-      <h2>Match Log</h2>
-      <p>Wins, losses &amp; scores</p>
-    </div>
-    <div class="card">
-      <div class="record-strip" id="recordStrip"></div>
-      <div class="match-list" id="matchList"></div>
-    </div>
-  </section>
-
-  <!-- ================= 3. G/A PER MATCH ================= -->
-  <section class="section">
-    <div class="section-head">
-      <div class="num">3</div>
-      <h2>Goals &amp; Assists per Match</h2>
-      <p>Who scored and assisted each game</p>
-    </div>
-    <div class="card" id="gaContainer"></div>
-  </section>
-
-  <footer>
-    <span>Little FC</span> · <span>⚽</span> · <span>Stats updated manually</span>
-  </footer>
+<div class="legend">
+  <b>How to read this page:</b><br>
+  <span class="pill p3">⚽ OUT</span> Goal or assist = <b>1 point</b>.<br>
+  <span class="pill p3">🧤 GK</span> Clean sheet = <b>+8</b> · Conceded = <b>−0.5</b>.<br>
+  <span class="pill p1">❌</span> Left the team &nbsp;
+  <span class="pill p2">L</span> Loan player &nbsp;
+  <span class="s">S</span> Super sub<br>
+  Positions shown as <b>RW/LW</b> when covering more than one role. Own goals shown as <b>OG</b>.
 </div>
 
-<script>
-/* ============================================================
-   DATA — edit these three blocks to update the website.
-   ============================================================ */
+<section class="sec">
+  <div class="shead"><div class="num">1</div><h2>Player Points</h2><p>Outfield &amp; Goalkeepers scored separately</p></div>
+  <div class="card">
+    <div class="subhead"><span class="dot"></span> Outfield Players</div>
+    <table>
+      <thead><tr><th>Player</th><th>Position</th><th>Goals</th><th>Assists</th><th>Points</th></tr></thead>
+      <tbody>
+        <tr><td><div class="pc"><span class="rk">1</span><div class="av">NA</div><span>Naman</span><span class="tn">L · Parttime-FC</span></div></td><td><span class="pos">LW/RW</span></td><td>16</td><td>3</td><td><span class="badge top">19</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">2</span><div class="av">EA</div><span>Eavan</span></div></td><td><span class="pos">RW/ST</span></td><td>14</td><td>2</td><td><span class="badge">16</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">3</span><div class="av">US</div><span>Usman</span></div></td><td><span class="pos">RW/LW</span></td><td>12</td><td>3</td><td><span class="badge">15</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">4</span><div class="av l">SA</div><span>Sandip ❌</span><span class="s">S</span><span class="tl">LEFT</span></div></td><td><span class="pos">CB</span></td><td>5</td><td>4</td><td><span class="badge">9</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">5</span><div class="av">SE</div><span>Sehaj</span><span class="tn">L · Parttime-FC</span></div></td><td><span class="pos">LW/RW</span></td><td>3</td><td>4</td><td><span class="badge">7</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">6</span><div class="av">TE</div><span>Tevin</span><span class="s">S</span></div></td><td><span class="pos">LW/RW</span></td><td>2</td><td>3</td><td><span class="badge">5</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">7</span><div class="av l">JA</div><span>Jaden ❌</span><span class="s">S</span><span class="tl">LEFT</span></div></td><td><span class="pos">CB</span></td><td>4</td><td>0</td><td><span class="badge">4</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">8</span><div class="av">LE</div><span>Leon</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>3</td><td><span class="badge">4</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">9</span><div class="av l">VI</div><span>Vincent ❌</span><span class="tl">LEFT</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>3</td><td><span class="badge">4</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">10</span><div class="av">SH</div><span>Shayan</span><span class="tn">L · Tuen-Mun-Rangers</span></div></td><td><span class="pos">LW/RW</span></td><td>2</td><td>0</td><td><span class="badge">2</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">11</span><div class="av">JU</div><span>Justin</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>0</td><td><span class="badge">1</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">12</span><div class="av">HI</div><span>Hisham</span><span class="tn">L · Zero-Tactics-FC</span></div></td><td><span class="pos">CB/CM</span></td><td>0</td><td>0</td><td><span class="badge z">0</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">13</span><div class="av">ZA</div><span>Zawar</span></div></td><td><span class="pos">ST</span></td><td>0</td><td>0</td><td><span class="badge z">0</span></td></tr>
+      </tbody>
+    </table>
+  </div>
 
-// ---------- 1. PLAYERS + totals ----------
-// role: "gk" for goalkeeper, "out" for outfield player
-const players = [
-  { name: "Usman",   role: "out", goals: 9, assists: 4, cleanSheets: 0, conceded: 0 },
-  { name: "Daniel",  role: "out", goals: 6, assists: 7, cleanSheets: 0, conceded: 0 },
-  { name: "Kofi",    role: "out", goals: 5, assists: 3, cleanSheets: 0, conceded: 0 },
-  { name: "Leo",     role: "out", goals: 4, assists: 5, cleanSheets: 0, conceded: 0 },
-  { name: "Marco",   role: "out", goals: 2, assists: 2, cleanSheets: 0, conceded: 0 },
-  { name: "Sam",     role: "gk",  goals: 0, assists: 0, cleanSheets: 5, conceded: 14 },
-  { name: "Ayo",     role: "gk",  goals: 0, assists: 0, cleanSheets: 2, conceded: 6 }
-];
+  <div class="card">
+    <div class="subhead"><span class="dot g"></span> Goalkeepers</div>
+    <table>
+      <thead><tr><th>Player</th><th>Clean sheets (+8)</th><th>Conceded (−0.5)</th><th>GK Points</th></tr></thead>
+      <tbody>
+        <tr><td><div class="pc"><span class="rk">1</span><div class="av g">ZE</div><span>Zerik</span><span class="pos g">GK</span></div></td><td>2</td><td>55</td><td><span class="badge neg">−11.5</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">2</span><div class="av g">AN</div><span>Andrei</span><span class="pos g">GK</span></div></td><td>0</td><td>7</td><td><span class="badge neg">−3.5</span></td></tr>
+        <tr><td><div class="pc"><span class="rk">3</span><div class="av g">JU</div><span>Justin</span><span class="pos g">CB/GK</span><span class="tn" style="background:#eef2f7;color:#6b7f92">No GK debut</span></div></td><td>—</td><td>—</td><td><span class="badge z">0</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-// ---------- 2. MATCH LOG ----------
-// result: "W", "L" or "D"
-const matches = [
-  { opponent: "Super FC",     score: "3–1", result: "W", venue: "Home" },
-  { opponent: "Rovers United", score: "2–2", result: "D", venue: "Away" },
-  { opponent: "City Juniors", score: "1–2", result: "L", venue: "Away" },
-  { opponent: "Eastside FC",  score: "4–0", result: "W", venue: "Home" },
-  { opponent: "North Stars",  score: "2–1", result: "W", venue: "Away" },
-  { opponent: "Super FC",     score: "0–1", result: "L", venue: "Away" },
-  { opponent: "Valley FC",    score: "5–2", result: "W", venue: "Home" }
-];
-
-// ---------- 3. G/A PER MATCH ----------
-const gaByMatch = [
-  { opponent: "Super FC", score: "3–1", events: [
-      { player: "Usman",  goals: 2, assists: 0 },
-      { player: "Daniel", goals: 1, assists: 1 },
-      { player: "Kofi",   goals: 0, assists: 1 }
-  ]},
-  { opponent: "Rovers United", score: "2–2", events: [
-      { player: "Usman",  goals: 1, assists: 1 },
-      { player: "Leo",    goals: 1, assists: 0 },
-      { player: "Daniel", goals: 0, assists: 1 }
-  ]},
-  { opponent: "City Juniors", score: "1–2", events: [
-      { player: "Kofi",  goals: 1, assists: 0 },
-      { player: "Marco", goals: 0, assists: 1 }
-  ]},
-  { opponent: "Eastside FC", score: "4–0", events: [
-      { player: "Usman",  goals: 2, assists: 0 },
-      { player: "Daniel", goals: 1, assists: 2 },
-      { player: "Leo",    goals: 1, assists: 0 }
-  ]},
-  { opponent: "North Stars", score: "2–1", events: [
-      { player: "Kofi",  goals: 1, assists: 0 },
-      { player: "Usman", goals: 1, assists: 1 }
-  ]},
-  { opponent: "Super FC", score: "0–1", events: [] },
-  { opponent: "Valley FC", score: "5–2", events: [
-      { player: "Usman",  goals: 3, assists: 0 },
-      { player: "Daniel", goals: 1, assists: 1 },
-      { player: "Leo",    goals: 1, assists: 1 },
-      { player: "Kofi",   goals: 0, assists: 2 }
-  ]}
-];
-
-/* ============================================================
-   RENDERING
-   ============================================================ */
-
-function calcPoints(p) {
-  if (p.role === "gk") {
-    return (p.cleanSheets * 8) - (p.conceded * 0.5) + p.goals + p.assists;
-  }
-  return p.goals + p.assists;
-}
-function initials(name) {
-  return name.trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-}
-
-// ----- 1. Points table -----
-const pointsBody = document.getElementById("pointsBody");
-const sortedPlayers = players
-  .map(p => ({ ...p, points: calcPoints(p) }))
-  .sort((a, b) => b.points - a.points);
-
-sortedPlayers.forEach((p, i) => {
-  const isGK = p.role === "gk";
-  const pts = Number(p.points.toFixed(1));
-  const isTop = i === 0 && pts > 0;
-  const tr = document.createElement("tr");
-  tr.innerHTML = `
-    <td>
-      <div class="player-cell">
-        <span class="rank">${i + 1}</span>
-        <div class="avatar ${isGK ? "gk" : ""}">${initials(p.name)}</div>
-        <span>${p.name}</span>
-      </div>
-    </td>
-    <td><span class="pos-tag ${isGK ? "pos-gk" : "pos-out"}">${isGK ? "GK" : "OUT"}</span></td>
-    <td>${p.goals}</td>
-    <td>${p.assists}</td>
-    <td>${isGK ? p.cleanSheets : "—"}</td>
-    <td>${isGK ? p.conceded : "—"}</td>
-    <td><span class="pts-badge ${pts < 0 ? "negative" : (isTop ? "top" : "")}">${pts}</span></td>
-  `;
-  pointsBody.appendChild(tr);
-});
-
-// ----- 2. Match log -----
-const matchList = document.getElementById("matchList");
-const recordStrip = document.getElementById("recordStrip");
-const resClass = { W: "res-win", L: "res-loss", D: "res-draw" };
-const resLabel = { W: "W", L: "L", D: "D" };
-
-let wins = 0, losses = 0, draws = 0;
-matches.forEach(m => {
-  if (m.result === "W") wins++;
-  else if (m.result === "L") losses++;
-  else if (m.result === "D") draws++;
-});
-
-recordStrip.innerHTML = `
-  <div class="rec-chip">Played <b>${matches.length}</b></div>
-  <div class="rec-chip">Wins <b style="color:#17864f">${wins}</b></div>
-  <div class="rec-chip">Draws <b style="color:#6d8091">${draws}</b></div>
-  <div class="rec-chip">Losses <b style="color:#b8121a">${losses}</b></div>
-`;
-
-matches.forEach(m => {
-  const row = document.createElement("div");
-  row.className = "match-row";
-  const scoreClass = m.result === "W" ? "win-border" : (m.result === "L" ? "loss-border" : "");
-  row.innerHTML = `
-    <div class="result-pill ${resClass[m.result] || "res-draw"}">${resLabel[m.result] || "?"}</div>
-    <div class="match-teams">
-      Little FC <span class="opp">vs ${m.opponent}</span>
-      <span class="sub">${m.venue || ""}</span>
+<section class="sec">
+  <div class="shead"><div class="num">2</div><h2>Match Log</h2><p>All 8 games · Little FC score first</p></div>
+  <div class="card">
+    <div class="strip">
+      <div class="chip">Played <b>8</b></div>
+      <div class="chip">Wins <b style="color:#17864f">2</b></div>
+      <div class="chip">Losses <b style="color:#b8121a">6</b></div>
     </div>
-    <div class="score ${scoreClass}">${m.score}</div>
-  `;
-  matchList.appendChild(row);
-});
+    <div class="mlist">
+      <div class="mrow"><div class="rp w">W</div><div class="mt">Little FC <span class="op">vs Gooner Gang FC</span><span class="sb">Match 1 · 1 own goal by Gooner Gang</span></div><div class="sc wb">12–0</div></div>
+      <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Parttime-FC</span><span class="sb">Match 2</span></div><div class="sc lb">3–30</div></div>
+      <div class="mrow"><div class="rp w">W</div><div class="mt">Little FC <span class="op">vs Gooner Gang FC</span><span class="sb">Match 3 · 1 own goal by Gooner Gang</span></div><div class="sc wb">15–0</div></div>
+      <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Surcandi-FC</span><span class="sb">Match 4</span></div><div class="sc lb">2–7</div></div>
+      <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Zero-Tactics-FC</span><span class="sb">Match 5</span></div><div class="sc lb">1–12</div></div>
+      <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Rangers-FC</span><span class="sb">Match 6</span></div><div class="sc lb">6–13</div></div>
+      <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Lions-FC</span><span class="sb">Match 7</span></div><div class="sc lb">12–13</div></div>
+      <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Rangers-FC</span><span class="sb">Match 8</span></div><div class="sc lb">12–24</div></div>
+    </div>
+  </div>
+</section>
 
-// ----- 3. G/A per match -----
-const gaContainer = document.getElementById("gaContainer");
+<section class="sec">
+  <div class="shead"><div class="num">3</div><h2>Goals &amp; Assists per Match</h2><p>Who scored and assisted each game</p></div>
+  <div class="card">
+    <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">12–0</span></div><div class="gl">
+      <div class="gc"><b>Usman</b> 4 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+      <div class="gc"><b>Eavan</b> 6 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+      <div class="gc"><b>Vincent</b> 1 <span class="g">goal</span></div>
+      <div class="gc"><b>Leon</b> 2 <span class="a">assists</span></div>
+      <div class="gc og"><b>Gooner Gang FC</b> · 1 own goal (OG)</div>
+    </div></div>
 
-gaByMatch.forEach(m => {
-  const block = document.createElement("div");
-  block.className = "match-ga";
+    <div class="mga"><div class="mgh"><span class="ob">vs Parttime-FC</span><span class="ss">3–30</span></div><div class="gl">
+      <div class="gc"><b>Sandip</b> 2 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+      <div class="gc"><b>Tevin</b> 1 <span class="g">goal</span> · 2 <span class="a">assists</span></div>
+    </div></div>
 
-  const head = document.createElement("div");
-  head.className = "match-ga-head";
-  head.innerHTML = `
-    <span class="opp-badge">vs ${m.opponent}</span>
-    <span class="score-small">${m.score}</span>
-  `;
-  block.appendChild(head);
+    <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">15–0</span></div><div class="gl">
+      <div class="gc"><b>Usman</b> 5 <span class="g">goals</span> · 2 <span class="a">assists</span></div>
+      <div class="gc"><b>Eavan</b> 7 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+      <div class="gc"><b>Vincent</b> 2 <span class="a">assists</span></div>
+      <div class="gc"><b>Leon</b> 1 <span class="g">goal</span></div>
+      <div class="gc og"><b>Gooner Gang FC</b> · 1 own goal (OG)</div>
+    </div></div>
 
-  if (!m.events || m.events.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "no-ga";
-    empty.textContent = "No goals or assists recorded.";
-    block.appendChild(empty);
-  } else {
-    const line = document.createElement("div");
-    line.className = "ga-line";
-    m.events.forEach(e => {
-      const chip = document.createElement("div");
-      chip.className = "ga-chip";
-      const parts = [];
-      if (e.goals > 0) parts.push(`<span class="g">${e.goals} goal${e.goals > 1 ? "s" : ""}</span>`);
-      if (e.assists > 0) parts.push(`<span class="a">${e.assists} assist${e.assists > 1 ? "s" : ""}</span>`);
-      chip.innerHTML = `<b>${e.player}</b> ${parts.join(" · ")}`;
-      line.appendChild(chip);
-    });
-    block.appendChild(line);
-  }
-  gaContainer.appendChild(block);
-});
-</script>
+    <div class="mga"><div class="mgh"><span class="ob">vs Surcandi-FC</span><span class="ss">2–7</span></div><div class="gl">
+      <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
+      <div class="gc"><b>Jaden</b> 1 <span class="g">goal</span></div>
+    </div></div>
+
+    <div class="mga"><div class="mgh"><span class="ob">vs Zero-Tactics-FC</span><span class="ss">1–12</span></div><div class="gl">
+      <div class="gc"><b>Sandip</b> 1 <span class="g">goal</span></div>
+    </div></div>
+
+    <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Rangers-FC</span><span class="ss">6–13</span></div><div class="gl">
+      <div class="gc"><b>Justin</b> 1 <span class="g">goal</span></div>
+      <div class="gc"><b>Eavan</b> 1 <span class="g">goal</span></div>
+      <div class="gc"><b>Jaden</b> 3 <span class="g">goals</span></div>
+      <div class="gc"><b>Sandip</b> 2 <span class="g">goals</span> · 3 <span class="a">assists</span></div>
+    </div></div>
+
+    <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Lions-FC</span><span class="ss">12–13</span></div><div class="gl">
+      <div class="gc"><b>Naman</b> 10 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+      <div class="gc"><b>Tevin</b> 1 <span class="g">goal</span></div>
+      <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
+    </div></div>
+
+    <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Rangers-FC</span><span class="ss">12–24</span></div><div class="gl">
+      <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
+      <div class="gc"><b>Shayan</b> 2 <span class="g">goals</span></div>
+      <div class="gc"><b>Naman</b> 6 <span class="g">goals</span> · 2 <span class="a">assists</span></div>
+      <div class="gc"><b>Sehaj</b> 3 <span class="g">goals</span> · 4 <span class="a">assists</span></div>
+    </div></div>
+  </div>
+</section>
+
+<footer>Little FC · ⚽ · 2025–26 Season</footer>
+</div>
 </body>
 </html>
