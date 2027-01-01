@@ -378,7 +378,28 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
   <footer>Little FC · ⚽ · 2025–26 Season</footer>
 </div>
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
 <script>
+/* ================= FIREBASE CONFIG ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCVRGUszsJlyeI3xsn614a8JXNi19UNBM",
+  authDomain: "little-fc.firebaseapp.com",
+  databaseURL: "https://little-fc-default-rtdb.firebaseio.com/",
+  projectId: "little-fc",
+  storageBucket: "little-fc.firebasestorage.app",
+  messagingSenderId: "772206778274",
+  appId: "1:772206778274:web:8ceae080203047720344fb",
+  measurementId: "G-N97N0LFCME"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const commentsRef = db.ref('comments');
+
+/* ================= MUSIC ================= */
 const audio = document.getElementById('lofiAudio');
 const musicBtn = document.getElementById('musicBtn');
 
@@ -414,7 +435,6 @@ function showView(id){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(id === 'commentsView') renderComments();
 }
 
 function toggleMusic(e){
@@ -428,7 +448,7 @@ function toggleMusic(e){
   }
 }
 
-/* ================= PROFANITY FILTER (site-wide) ================= */
+/* ================= PROFANITY FILTER ================= */
 const BLOCKED_WORDS = [
   "fuck","fucking","fucked","fucker","shit","shitting","shitty",
   "bitch","bitches","asshole","assholes","bastard","cunt","cunts",
@@ -447,31 +467,7 @@ function maskProfanity(text){
   return clean;
 }
 
-/* ================= COMMENTS (works even in sandboxed previews) ================= */
-const COMMENT_KEY = 'littlefc_comments_v1';
-let memoryComments = [];
-
-function getComments(){
-  try {
-    const raw = localStorage.getItem(COMMENT_KEY);
-    if(raw){
-      memoryComments = JSON.parse(raw);
-    }
-    return memoryComments;
-  } catch(e) {
-    return memoryComments;
-  }
-}
-
-function saveComments(list){
-  memoryComments = list;
-  try {
-    localStorage.setItem(COMMENT_KEY, JSON.stringify(list));
-  } catch(e) {
-    // ignore if localStorage is blocked
-  }
-}
-
+/* ================= SHARED COMMENTS (Firebase Realtime DB) ================= */
 function addComment(){
   const nameInput = document.getElementById('commentName');
   const textInput = document.getElementById('commentText');
@@ -490,45 +486,52 @@ function addComment(){
     return;
   }
 
-  const comments = getComments();
-  comments.unshift({
+  commentsRef.push({
     name: name,
     text: text,
-    time: new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'})
+    time: firebase.database.ServerValue.TIMESTAMP
+  }).then(()=>{
+    nameInput.value = '';
+    textInput.value = '';
+
+    const ok = document.createElement('div');
+    ok.id = 'commentMsg';
+    ok.style.cssText = 'background:#e3f2ea;color:#0b6b3d;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+    ok.textContent = 'Comment posted!';
+    document.querySelector('.comment-form').prepend(ok);
+    setTimeout(()=>ok.remove(), 2500);
+  }).catch(err => {
+    const msg = document.createElement('div');
+    msg.id = 'commentMsg';
+    msg.style.cssText = 'background:#fde8e8;color:#b8121a;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+    msg.textContent = 'Could not post comment: ' + err.message;
+    document.querySelector('.comment-form').prepend(msg);
   });
-  saveComments(comments);
-
-  nameInput.value = '';
-  textInput.value = '';
-  renderComments();
-
-  const ok = document.createElement('div');
-  ok.id = 'commentMsg';
-  ok.style.cssText = 'background:#e3f2ea;color:#0b6b3d;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
-  ok.textContent = 'Comment posted!';
-  document.querySelector('.comment-form').prepend(ok);
-  setTimeout(()=>ok.remove(), 2500);
 }
 
-function renderComments(){
-  const list = document.getElementById('commentList');
-  const comments = getComments();
+function formatTime(ts){
+  if(!ts) return '';
+  return new Date(ts).toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+}
 
-  if(comments.length === 0){
+commentsRef.orderByChild('time').limitToLast(100).on('value', snapshot => {
+  const list = document.getElementById('commentList');
+  const data = snapshot.val();
+  if(!data){
     list.innerHTML = '<div class="comment-empty">No comments yet — be the first to post one!</div>';
     return;
   }
-
+  const comments = Object.values(data).sort((a,b)=>(b.time||0)-(a.time||0));
   list.innerHTML = comments.map(c => `
     <div class="comment-item">
       <div class="comment-head">
-        <span class="comment-name">${escapeHtml(maskProfanity(c.name))}</span>
-        <span class="comment-time">${escapeHtml(c.time)}</span>
+        <span class="comment-name">${escapeHtml(maskProfanity(c.name || ''))}</span>
+        <span class="comment-time">${escapeHtml(formatTime(c.time))}</span>
       </div>
-      <div class="comment-text">${escapeHtml(maskProfanity(c.text))}</div>
+      <div class="comment-text">${escapeHtml(maskProfanity(c.text || ''))}</div>
     </div>
   `).join('');
-}
+});
 
 function escapeHtml(str){
   return String(str)
@@ -539,7 +542,6 @@ function escapeHtml(str){
     .replace(/'/g,'&#39;');
 }
 
-renderComments();
 document.body.style.overflow='hidden';
 </script>
 </body>
