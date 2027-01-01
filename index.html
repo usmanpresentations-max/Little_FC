@@ -9,292 +9,130 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f3f6fb;color:#10202e;min-height:100vh;-webkit-font-smoothing:antialiased}
+#menuView{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 34%,#f2242c 0%,#d8131b 54%,#960a10 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:2rem;transition:opacity .45s ease,visibility .45s ease}
+#menuView.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-crest{width:195px;height:215px;filter:drop-shadow(0 20px 36px rgba(0,0,0,.38));margin-bottom:1.4rem}
+.splash-title{font-family:'Oswald',sans-serif;font-size:clamp(2.8rem,8vw,4.6rem);font-weight:700;letter-spacing:.07em;color:#fff;text-transform:uppercase;line-height:1;text-shadow:0 6px 22px rgba(0,0,0,.3)}
+.splash-sub{font-size:clamp(.78rem,2vw,.96rem);font-weight:600;letter-spacing:.32em;color:rgba(255,255,255,.82);text-transform:uppercase;margin-top:.7rem}
+.click-prompt{margin-top:3.4rem;font-size:.8rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.8);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.42}50%{opacity:1}}
 
-body{
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  background:#f3f6fb;
-  color:#10202e;
-  min-height:100vh;
-  -webkit-font-smoothing:antialiased;
-}
-#menuView{
-  position:fixed; inset:0; z-index:100;
-  background:
-    radial-gradient(circle at 50% 34%, #f2242c 0%, #d8131b 54%, #960a10 100%);
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  cursor:pointer; text-align:center; padding:2rem;
-  transition:opacity .45s ease, visibility .45s ease;
-}
-#menuView.hidden{opacity:0; visibility:hidden; pointer-events:none}
-
-.splash-crest{
-  width:195px; height:215px;
-  filter:drop-shadow(0 20px 36px rgba(0,0,0,.38));
-  margin-bottom:1.4rem;
-}
-.splash-title{
-  font-family:'Oswald',sans-serif;
-  font-size:clamp(2.8rem,8vw,4.6rem);
-  font-weight:700; letter-spacing:.07em;
-  color:#fff; text-transform:uppercase; line-height:1;
-  text-shadow:0 6px 22px rgba(0,0,0,.3);
-}
-.splash-sub{
-  font-size:clamp(.78rem,2vw,.96rem);
-  font-weight:600; letter-spacing:.32em;
-  color:rgba(255,255,255,.82);
-  text-transform:uppercase; margin-top:.7rem;
-}
-.click-prompt{
-  margin-top:3.4rem;
-  font-size:.8rem; font-weight:700;
-  letter-spacing:.34em; text-transform:uppercase;
-  color:rgba(255,255,255,.8);
-  animation:pulse 2s ease-in-out infinite;
-}
-@keyframes pulse{
-  0%,100%{opacity:.42}
-  50%{opacity:1}
-}
-
-/* MUSIC BUTTON */
-#musicBtn{
-  position:fixed; top:1rem; right:1rem; z-index:90;
-  width:44px; height:44px; border-radius:50%;
-  background:#fff; border:1.5px solid rgba(14,74,158,.2);
-  color:#093570; font-size:1.15rem;
-  display:flex; align-items:center; justify-content:center;
-  cursor:pointer; box-shadow:0 6px 18px rgba(9,35,70,.14);
-  transition:transform .15s ease, background .15s ease;
-}
+#musicBtn{position:fixed;top:1.1rem;right:1.1rem;z-index:999;width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid rgba(255,255,255,.65);color:#093570;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.22);transition:transform .15s ease,opacity .15s ease}
 #musicBtn:hover{transform:scale(1.08)}
-#musicBtn.muted{opacity:.5}
+#musicBtn.muted{opacity:.55}
 
-/* MAIN SITE */
-#mainSite{
-  max-width:1120px; margin:0 auto;
-  padding:1.75rem 1.25rem 3.5rem;
-  font-family:'Inter',system-ui,sans-serif;
-}
-header{
-  display:flex; flex-wrap:wrap; align-items:center;
-  justify-content:space-between; gap:1rem;
-  padding-bottom:1.1rem; margin-bottom:1.5rem;
-  border-bottom:2px solid #111c26;
-}
-.brand{display:flex; align-items:center; gap:.85rem}
-.crest{width:56px; height:62px; flex-shrink:0}
-h1{
-  font-family:'Oswald',sans-serif;
-  font-size:2.05rem; font-weight:700;
-  letter-spacing:.03em; text-transform:uppercase;
-  line-height:1; color:#111c26;
-}
+#mainSite{max-width:1120px;margin:0 auto;padding:1.75rem 1.25rem 3.5rem}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1.1rem;margin-bottom:1.5rem;border-bottom:2px solid #111c26}
+.brand{display:flex;align-items:center;gap:.85rem}
+.crest{width:56px;height:62px;flex-shrink:0}
+h1{font-family:'Oswald',sans-serif;font-size:2.05rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1;color:#111c26}
 h1 .r{color:#e31b23}
-.season{
-  font-size:.82rem; font-weight:700;
-  letter-spacing:.12em; text-transform:uppercase;
-  color:#093570; background:#fff;
-  border:1.5px solid rgba(14,74,158,.2);
-  padding:.48rem 1.05rem; border-radius:999px;
-  box-shadow:0 4px 12px rgba(14,74,158,.06);
-}
-.season::before{content:"●"; color:#1fae6b; margin-right:.45rem}
+.season{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#093570;background:#fff;border:1.5px solid rgba(14,74,158,.2);padding:.48rem 1.05rem;border-radius:999px;box-shadow:0 4px 12px rgba(14,74,158,.06)}
+.season::before{content:"●";color:#1fae6b;margin-right:.45rem}
 
-.menu-stack{
-  display:flex; flex-direction:column; gap:.9rem;
-  max-width:720px; margin:1rem auto 0;
-}
-.menu-card{
-  width:100%; text-align:left; cursor:pointer;
-  background:#fff;
-  border:1.5px solid rgba(14,74,158,.14);
-  border-radius:22px; padding:1.35rem 1.5rem;
-  display:flex; align-items:center; justify-content:space-between;
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  box-shadow:0 12px 30px rgba(9,35,70,.07);
-}
-.menu-card:hover{
-  transform:translateY(-3px);
-  border-color:#e31b23;
-  box-shadow:0 18px 38px rgba(9,35,70,.12);
-}
-.m-left{display:flex; align-items:center; gap:1rem}
-.m-num{
-  width:44px; height:44px; flex-shrink:0; border-radius:14px;
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Oswald',sans-serif; font-weight:700; font-size:1.25rem;
-  background:linear-gradient(145deg,#e31b23,#b8121a);
-  color:#fff; box-shadow:0 6px 14px rgba(227,27,35,.24);
-}
-.menu-card:nth-child(2) .m-num{
-  background:linear-gradient(145deg,#0e4a9e,#093570);
-  box-shadow:0 6px 14px rgba(14,74,158,.24);
-}
-.menu-card:nth-child(3) .m-num{
-  background:linear-gradient(145deg,#f5a623,#d4820a);
-  box-shadow:0 6px 14px rgba(212,130,10,.24);
-}
-.m-title{font-size:1.3rem; font-weight:800; letter-spacing:-.02em; color:#10202e; line-height:1.15}
-.m-desc{font-size:.84rem; color:#5d7389; margin-top:.2rem; font-weight:500}
-.m-arrow{font-size:1.35rem; font-weight:800; color:#9db0c2}
+.menu-stack{display:flex;flex-direction:column;gap:.9rem;max-width:720px;margin:1rem auto 0}
+.menu-card{width:100%;text-align:left;cursor:pointer;background:#fff;border:1.5px solid rgba(14,74,158,.14);border-radius:22px;padding:1.35rem 1.5rem;display:flex;align-items:center;justify-content:space-between;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 12px 30px rgba(9,35,70,.07)}
+.menu-card:hover{transform:translateY(-3px);border-color:#e31b23;box-shadow:0 18px 38px rgba(9,35,70,.12)}
+.m-left{display:flex;align-items:center;gap:1rem}
+.m-num{width:44px;height:44px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;box-shadow:0 6px 14px rgba(227,27,35,.24)}
+.menu-card:nth-child(2) .m-num{background:linear-gradient(145deg,#0e4a9e,#093570);box-shadow:0 6px 14px rgba(14,74,158,.24)}
+.menu-card:nth-child(3) .m-num{background:linear-gradient(145deg,#f5a623,#d4820a);box-shadow:0 6px 14px rgba(212,130,10,.24)}
+.m-title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:#10202e;line-height:1.15}
+.m-desc{font-size:.84rem;color:#5d7389;margin-top:.2rem;font-weight:500}
+.m-arrow{font-size:1.35rem;font-weight:800;color:#9db0c2}
 
-.back-btn{
-  display:inline-flex; align-items:center; gap:.45rem;
-  background:#fff; border:1px solid #e2ebf5; border-radius:999px;
-  padding:.5rem 1.1rem; cursor:pointer;
-  font-size:.84rem; font-weight:700; color:#093570;
-  margin-bottom:1.3rem; box-shadow:0 4px 12px rgba(9,35,70,.05);
-  transition:background .15s ease;
-}
+.back-btn{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid #e2ebf5;border-radius:999px;padding:.5rem 1.1rem;cursor:pointer;font-size:.84rem;font-weight:700;color:#093570;margin-bottom:1.3rem;box-shadow:0 4px 12px rgba(9,35,70,.05);transition:background .15s ease}
 .back-btn:hover{background:#f2f6fb}
 
-.view{display:none}
-.view.active{display:block}
+.view{display:none}.view.active{display:block}
+.shead{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.shead .num{width:34px;height:34px;border-radius:11px;flex-shrink:0;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(227,27,35,.25)}
+h2.sec-title{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#10202e}
+.shead p{color:#5d7389;font-size:.82rem;margin-left:auto;background:rgba(255,255,255,.8);padding:.4rem .9rem;border-radius:999px;border:1px solid #e2ebf5;font-weight:500}
 
-.shead{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-bottom:1.1rem}
-.shead .num{
-  width:34px; height:34px; border-radius:11px; flex-shrink:0;
-  background:linear-gradient(145deg,#e31b23,#b8121a);
-  color:#fff; font-weight:800; font-size:.9rem;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 6px 14px rgba(227,27,35,.25);
-}
-h2.sec-title{font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:#10202e}
-.shead p{
-  color:#5d7389; font-size:.82rem; margin-left:auto;
-  background:rgba(255,255,255,.8); padding:.4rem .9rem;
-  border-radius:999px; border:1px solid #e2ebf5; font-weight:500;
-}
+.card{background:#fff;border-radius:24px;padding:1.3rem 1.45rem;box-shadow:0 14px 34px rgba(9,35,70,.07);border:1px solid rgba(255,255,255,.9);position:relative;overflow:hidden;margin-bottom:1.25rem}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e31b23 0 50%,#0e4a9e 50% 100%)}
+.subhead{display:flex;align-items:center;gap:.55rem;font-size:1.02rem;font-weight:800;margin-bottom:.85rem;color:#10202e}
+.subhead .dot{width:10px;height:10px;border-radius:50%;background:#0e4a9e;box-shadow:0 0 0 4px rgba(14,74,158,.12)}
+.subhead.gk .dot{background:#d4820a;box-shadow:0 0 0 4px rgba(212,130,10,.15)}
 
-.card{
-  background:#fff; border-radius:24px; padding:1.3rem 1.45rem;
-  box-shadow:0 14px 34px rgba(9,35,70,.07);
-  border:1px solid rgba(255,255,255,.9);
-  position:relative; overflow:hidden;
-  margin-bottom:1.25rem;
-}
-.card::before{
-  content:""; position:absolute; inset:0 0 auto 0; height:4px;
-  background:linear-gradient(90deg,#e31b23 0 50%,#0e4a9e 50% 100%);
-}
-.subhead{display:flex; align-items:center; gap:.55rem; font-size:1.02rem; font-weight:800; margin-bottom:.85rem; color:#10202e}
-.subhead .dot{width:10px; height:10px; border-radius:50%; background:#0e4a9e; box-shadow:0 0 0 4px rgba(14,74,158,.12)}
-.subhead.gk .dot{background:#d4820a; box-shadow:0 0 0 4px rgba(212,130,10,.15)}
-
-.legend{
-  background:#fff; border-radius:18px; padding:1rem 1.2rem;
-  margin-bottom:1.25rem; border:1px solid #e4edf6;
-  box-shadow:0 8px 22px rgba(9,35,70,.04);
-  font-size:.85rem; color:#3c546a; line-height:1.8;
-}
+.legend{background:#fff;border-radius:18px;padding:1rem 1.2rem;margin-bottom:1.25rem;border:1px solid #e4edf6;box-shadow:0 8px 22px rgba(9,35,70,.04);font-size:.85rem;color:#3c546a;line-height:1.8}
 .legend b{color:#10202e}
-.pill{display:inline-block; font-size:.68rem; font-weight:800; padding:.1rem .45rem; border-radius:20px; margin:0 .1rem}
-.pill-red{background:#fde8e8; color:#b8121a}
-.pill-blue{background:#e6effb; color:#093570}
-.tag-sub{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:18px; height:18px; border-radius:6px;
-  background:#0e4a9e; color:#fff;
-  font-size:.66rem; font-weight:900; vertical-align:middle;
-}
+.pill{display:inline-block;font-size:.68rem;font-weight:800;padding:.1rem .45rem;border-radius:20px;margin:0 .1rem}
+.pill-red{background:#fde8e8;color:#b8121a}
+.pill-blue{background:#e6effb;color:#093570}
+.tag-sub{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:#0e4a9e;color:#fff;font-size:.66rem;font-weight:900;vertical-align:middle}
 
-table{width:100%; border-collapse:collapse}
-th{
-  text-align:left; padding:.65rem .6rem;
-  font-size:.68rem; text-transform:uppercase; letter-spacing:.07em;
-  color:#7c93a8; font-weight:700;
-  border-bottom:1px solid #e8eef5; white-space:nowrap;
-}
-td{padding:.78rem .6rem; border-bottom:1px solid #f1f5fa; font-weight:500; font-size:.9rem; color:#10202e}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:.65rem .6rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:#7c93a8;font-weight:700;border-bottom:1px solid #e8eef5;white-space:nowrap}
+td{padding:.78rem .6rem;border-bottom:1px solid #f1f5fa;font-weight:500;font-size:.9rem;color:#10202e}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:#f9fbff}
 
-.pc{display:flex; align-items:center; gap:.55rem; font-weight:700; flex-wrap:wrap}
-.rk{font-size:.74rem; font-weight:800; color:#9db0c2; min-width:15px}
-.av{
-  width:32px; height:32px; border-radius:10px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  font-weight:800; font-size:.72rem; color:#fff;
-  background:linear-gradient(145deg,#0e4a9e,#093570);
-}
+.pc{display:flex;align-items:center;gap:.55rem;font-weight:700;flex-wrap:wrap}
+.rk{font-size:.74rem;font-weight:800;color:#9db0c2;min-width:15px}
+.av{width:32px;height:32px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;color:#fff;background:linear-gradient(145deg,#0e4a9e,#093570)}
 .av.gk{background:linear-gradient(145deg,#f5a623,#d4820a)}
 .av.left{background:linear-gradient(145deg,#9fb0c0,#7b8d9e)}
 
-.pos{
-  font-size:.64rem; font-weight:800; letter-spacing:.04em;
-  padding:.2rem .5rem; border-radius:20px; text-transform:uppercase;
-  background:#e6effb; color:#093570; white-space:nowrap;
-}
-.pos.gk{background:#fff1d6; color:#96650a}
+.pos{font-size:.64rem;font-weight:800;letter-spacing:.04em;padding:.2rem .5rem;border-radius:20px;text-transform:uppercase;background:#e6effb;color:#093570;white-space:nowrap}
+.pos.gk{background:#fff1d6;color:#96650a}
 
-.tag-left{font-size:.62rem; font-weight:800; padding:.15rem .4rem; border-radius:20px; background:#fde8e8; color:#b8121a}
-.tag-loan{font-size:.62rem; font-weight:800; padding:.15rem .4rem; border-radius:20px; background:#fff1d6; color:#96650a}
+.tag-left{font-size:.62rem;font-weight:800;padding:.15rem .4rem;border-radius:20px;background:#fde8e8;color:#b8121a}
+.tag-loan{font-size:.62rem;font-weight:800;padding:.15rem .4rem;border-radius:20px;background:#fff1d6;color:#96650a}
 
-.badge{
-  display:inline-block; min-width:50px; text-align:center;
-  background:linear-gradient(145deg,#0e4a9e,#093570);
-  color:#fff; padding:.28rem .8rem; border-radius:30px;
-  font-weight:800; font-size:.85rem;
-}
+.badge{display:inline-block;min-width:50px;text-align:center;background:linear-gradient(145deg,#0e4a9e,#093570);color:#fff;padding:.28rem .8rem;border-radius:30px;font-weight:800;font-size:.85rem}
 .badge.neg{background:linear-gradient(145deg,#d33a2a,#a82417)}
 .badge.top{background:linear-gradient(145deg,#e31b23,#b8121a)}
 .badge.gold{background:linear-gradient(145deg,#f5a623,#d4820a)}
-.badge.z{background:#e8eef5; color:#7c93a8}
+.badge.z{background:#e8eef5;color:#7c93a8}
 
-.strip{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem}
-.chip{font-size:.78rem; font-weight:700; padding:.35rem .85rem; border-radius:30px; background:#f2f6fb; color:#46607a; border:1px solid #e4edf6}
-.mlist{display:flex; flex-direction:column; gap:.6rem}
-.mrow{display:flex; align-items:center; gap:.85rem; padding:.8rem .95rem; border-radius:15px; background:#f8fbfe; border:1px solid #eaf1f8}
-.rp{
-  width:34px; height:34px; border-radius:10px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  font-weight:900; font-size:.88rem; color:#fff;
-}
+.strip{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{font-size:.78rem;font-weight:700;padding:.35rem .85rem;border-radius:30px;background:#f2f6fb;color:#46607a;border:1px solid #e4edf6}
+.mlist{display:flex;flex-direction:column;gap:.6rem}
+.mrow{display:flex;align-items:center;gap:.85rem;padding:.8rem .95rem;border-radius:15px;background:#f8fbfe;border:1px solid #eaf1f8}
+.rp{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;color:#fff}
 .rp.w{background:linear-gradient(145deg,#26b06f,#17864f)}
 .rp.l{background:linear-gradient(145deg,#e31b23,#b8121a)}
-.mt{flex:1; font-weight:700; font-size:.92rem}
-.mt .op{color:#5d7389; font-weight:500}
-.mt .sb{display:block; font-size:.72rem; color:#93a8bb; font-weight:500; margin-top:.1rem}
-.sc{font-weight:900; font-size:1rem; background:#fff; padding:.3rem .9rem; border-radius:30px; border:1.5px solid #e2ebf5; white-space:nowrap}
-.sc.wb{border-color:#b8e6cf; color:#12744a}
-.sc.lb{border-color:#f6c9c4; color:#a82417}
+.mt{flex:1;font-weight:700;font-size:.92rem}
+.mt .op{color:#5d7389;font-weight:500}
+.mt .sb{display:block;font-size:.72rem;color:#93a8bb;font-weight:500;margin-top:.1rem}
+.sc{font-weight:900;font-size:1rem;background:#fff;padding:.3rem .9rem;border-radius:30px;border:1.5px solid #e2ebf5;white-space:nowrap}
+.sc.wb{border-color:#b8e6cf;color:#12744a}
+.sc.lb{border-color:#f6c9c4;color:#a82417}
 
-.mga{margin-bottom:.75rem; padding:.85rem 1rem; border-radius:15px; background:#f8fbfe; border:1px solid #eaf1f8}
+.mga{margin-bottom:.75rem;padding:.85rem 1rem;border-radius:15px;background:#f8fbfe;border:1px solid #eaf1f8}
 .mga:last-child{margin-bottom:0}
-.mgh{display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; margin-bottom:.5rem}
-.ob{background:linear-gradient(145deg,#0e4a9e,#093570); color:#fff; font-weight:800; font-size:.72rem; padding:.22rem .7rem; border-radius:20px}
-.ss{font-weight:800; font-size:.85rem}
-.gl{display:flex; flex-wrap:wrap; gap:.4rem}
-.gc{background:#fff; border:1px solid #e2ecf7; padding:.35rem .8rem; border-radius:30px; font-size:.82rem; font-weight:500; color:#1b3a4f}
-.gc b{font-weight:800; color:#10202e}
-.gc .g{color:#12744a; font-weight:800}
-.gc .a{color:#a86a00; font-weight:800}
-.gc.og{background:#fff5f5; border-color:#f6d0d0; color:#a82417; font-style:italic}
+.mgh{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.5rem}
+.ob{background:linear-gradient(145deg,#0e4a9e,#093570);color:#fff;font-weight:800;font-size:.72rem;padding:.22rem .7rem;border-radius:20px}
+.ss{font-weight:800;font-size:.85rem}
+.gl{display:flex;flex-wrap:wrap;gap:.4rem}
+.gc{background:#fff;border:1px solid #e2ecf7;padding:.35rem .8rem;border-radius:30px;font-size:.82rem;font-weight:500;color:#1b3a4f}
+.gc b{font-weight:800;color:#10202e}
+.gc .g{color:#12744a;font-weight:800}
+.gc .a{color:#a86a00;font-weight:800}
+.gc.og{background:#fff5f5;border-color:#f6d0d0;color:#a82417;font-style:italic}
 .gc.og b{color:#a82417}
 
-footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; margin-top:2rem}
+footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-top:2rem}
 
 @media(max-width:700px){
-  th:nth-child(3),td:nth-child(3),
-  th:nth-child(4),td:nth-child(4){display:none}
-  .splash-crest{width:155px; height:170px}
+  th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}
+  .splash-crest{width:155px;height:170px}
   h1{font-size:1.65rem}
 }
 </style>
 </head>
 <body>
 
-<!-- LOFI AUDIO + TOGGLE -->
-<audio id="lofiAudio" loop preload="auto">
+<audio id="lofiAudio" autoplay loop preload="auto">
   <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
   <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=lofi-chill-medium-version-159456.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicBtn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+<button id="musicBtn" onclick="toggleMusic(event)" title="Toggle Lofi Music">🎵</button>
 
-<!-- ================= MAIN MENU SPLASH ================= -->
 <div id="menuView" onclick="enterSite()">
   <svg class="splash-crest" viewBox="0 0 200 222" xmlns="http://www.w3.org/2000/svg">
     <defs><clipPath id="c"><path d="M100 14C77 26 50 28 26 26C24 96 32 150 100 208C168 150 176 96 174 26C150 28 123 26 100 14Z"/></clipPath></defs>
@@ -319,9 +157,7 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
   <div class="click-prompt">Click to continue</div>
 </div>
 
-<!-- ================= MAIN SITE ================= -->
 <div id="mainSite">
-
   <header>
     <div class="brand">
       <svg class="crest" viewBox="0 0 200 222" xmlns="http://www.w3.org/2000/svg">
@@ -350,35 +186,15 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
   <div id="homeView" class="view active">
     <div class="menu-stack">
       <button class="menu-card" onclick="showView('pointsView')">
-        <div class="m-left">
-          <div class="m-num">1</div>
-          <div>
-            <div class="m-title">Player Points</div>
-            <div class="m-desc">Outfield &amp; Goalkeepers scored separately</div>
-          </div>
-        </div>
+        <div class="m-left"><div class="m-num">1</div><div><div class="m-title">Player Points</div><div class="m-desc">Outfield &amp; Goalkeepers scored separately</div></div></div>
         <div class="m-arrow">→</div>
       </button>
-
       <button class="menu-card" onclick="showView('matchView')">
-        <div class="m-left">
-          <div class="m-num">2</div>
-          <div>
-            <div class="m-title">Match Log</div>
-            <div class="m-desc">All 8 games · Wins, losses &amp; scores</div>
-          </div>
-        </div>
+        <div class="m-left"><div class="m-num">2</div><div><div class="m-title">Match Log</div><div class="m-desc">All 8 games · Wins, losses &amp; scores</div></div></div>
         <div class="m-arrow">→</div>
       </button>
-
       <button class="menu-card" onclick="showView('gaView')">
-        <div class="m-left">
-          <div class="m-num">3</div>
-          <div>
-            <div class="m-title">G/A per Match</div>
-            <div class="m-desc">Who scored and assisted each game</div>
-          </div>
-        </div>
+        <div class="m-left"><div class="m-num">3</div><div><div class="m-title">G/A per Match</div><div class="m-desc">Who scored and assisted each game</div></div></div>
         <div class="m-arrow">→</div>
       </button>
     </div>
@@ -386,7 +202,6 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
 
   <div id="pointsView" class="view">
     <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
-
     <div class="legend">
       <b>Quick Guide:</b><br>
       <span class="pill pill-blue">⚽ OUT</span> Every goal or assist = <b>1 point</b>.<br>
@@ -396,12 +211,7 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
       <span class="tag-sub">S</span> <b>Super sub</b>.<br>
       Positions are shown as <b>RW/LW</b> etc. Own goals are shown as <b>OG</b>.
     </div>
-
-    <div class="shead">
-      <div class="num">1</div>
-      <h2 class="sec-title">Player Points</h2>
-      <p>Outfield &amp; Goalkeepers scored separately</p>
-    </div>
+    <div class="shead"><div class="num">1</div><h2 class="sec-title">Player Points</h2><p>Outfield &amp; Goalkeepers scored separately</p></div>
 
     <div class="card">
       <div class="subhead"><span class="dot"></span> Outfield Players</div>
@@ -440,11 +250,7 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
 
   <div id="matchView" class="view">
     <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
-    <div class="shead">
-      <div class="num">2</div>
-      <h2 class="sec-title">Match Log</h2>
-      <p>All 8 games · Little FC score first</p>
-    </div>
+    <div class="shead"><div class="num">2</div><h2 class="sec-title">Match Log</h2><p>All 8 games · Little FC score first</p></div>
     <div class="card">
       <div class="strip">
         <div class="chip">Played <b>8</b></div>
@@ -466,11 +272,7 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
 
   <div id="gaView" class="view">
     <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
-    <div class="shead">
-      <div class="num">3</div>
-      <h2 class="sec-title">Goals &amp; Assists per Match</h2>
-      <p>Who scored and assisted each game</p>
-    </div>
+    <div class="shead"><div class="num">3</div><h2 class="sec-title">Goals &amp; Assists per Match</h2><p>Who scored and assisted each game</p></div>
     <div class="card">
       <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">12–0</span></div><div class="gl">
         <div class="gc"><b>Usman</b> 4 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
@@ -479,12 +281,10 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
         <div class="gc"><b>Leon</b> 2 <span class="a">assists</span></div>
         <div class="gc og"><b>Gooner Gang FC</b> · 1 own goal (OG)</div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Parttime-FC</span><span class="ss">3–30</span></div><div class="gl">
         <div class="gc"><b>Sandip</b> 2 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
         <div class="gc"><b>Tevin</b> 1 <span class="g">goal</span> · 2 <span class="a">assists</span></div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">15–0</span></div><div class="gl">
         <div class="gc"><b>Usman</b> 5 <span class="g">goals</span> · 2 <span class="a">assists</span></div>
         <div class="gc"><b>Eavan</b> 7 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
@@ -492,29 +292,24 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
         <div class="gc"><b>Leon</b> 1 <span class="g">goal</span></div>
         <div class="gc og"><b>Gooner Gang FC</b> · 1 own goal (OG)</div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Surcandi-FC</span><span class="ss">2–7</span></div><div class="gl">
         <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
         <div class="gc"><b>Jaden</b> 1 <span class="g">goal</span></div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Zero-Tactics-FC</span><span class="ss">1–12</span></div><div class="gl">
         <div class="gc"><b>Sandip</b> 1 <span class="g">goal</span></div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Rangers-FC</span><span class="ss">6–13</span></div><div class="gl">
         <div class="gc"><b>Justin</b> 1 <span class="g">goal</span></div>
         <div class="gc"><b>Eavan</b> 1 <span class="g">goal</span></div>
         <div class="gc"><b>Jaden</b> 3 <span class="g">goals</span></div>
         <div class="gc"><b>Sandip</b> 2 <span class="g">goals</span> · 3 <span class="a">assists</span></div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Lions-FC</span><span class="ss">12–13</span></div><div class="gl">
         <div class="gc"><b>Naman</b> 10 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
         <div class="gc"><b>Tevin</b> 1 <span class="g">goal</span></div>
         <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
       </div></div>
-
       <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Rangers-FC</span><span class="ss">12–24</span></div><div class="gl">
         <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
         <div class="gc"><b>Shayan</b> 2 <span class="g">goals</span></div>
@@ -528,41 +323,60 @@ footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; marg
 </div>
 
 <script>
-/* ================= NAVIGATION ================= */
+const audio = document.getElementById('lofiAudio');
+const musicBtn = document.getElementById('musicBtn');
+
+audio.volume = 0.35;
+
+function playMusic(){
+  audio.play().then(()=>{
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('muted');
+  }).catch(()=>{
+    musicBtn.textContent = '🎵';
+  });
+}
+
+// Try autoplay immediately
+playMusic();
+
+// Also start on the first user interaction anywhere (browsers require this for sound)
+function unlockAudioOnce(){
+  if(audio.paused){
+    playMusic();
+  }
+  window.removeEventListener('click', unlockAudioOnce);
+  window.removeEventListener('touchstart', unlockAudioOnce);
+  window.removeEventListener('keydown', unlockAudioOnce);
+}
+window.addEventListener('click', unlockAudioOnce);
+window.addEventListener('touchstart', unlockAudioOnce);
+window.addEventListener('keydown', unlockAudioOnce);
+
 function enterSite(){
   document.getElementById('menuView').classList.add('hidden');
   document.body.style.overflow='auto';
-  playMusic();
+  if(audio.paused) playMusic();
 }
+
 function showView(id){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.body.style.overflow='hidden';
 
-/* ================= LOFI MUSIC ================= */
-const audio = document.getElementById('lofiAudio');
-const musicBtn = document.getElementById('musicBtn');
-
-function playMusic(){
-  audio.volume = 0.35;
-  audio.play().catch(()=>{});
-  musicBtn.textContent = '🎵';
-  musicBtn.classList.remove('muted');
-}
-
-function toggleMusic(){
+function toggleMusic(e){
+  if(e) e.stopPropagation();
   if(audio.paused){
-    audio.play().catch(()=>{});
-    musicBtn.textContent = '🎵';
-    musicBtn.classList.remove('muted');
+    playMusic();
   } else {
     audio.pause();
     musicBtn.textContent = '🔇';
     musicBtn.classList.add('muted');
   }
 }
+
+document.body.style.overflow='hidden';
 </script>
 </body>
 </html>
