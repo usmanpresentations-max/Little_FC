@@ -10,6 +10,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f3f6fb;color:#10202e;min-height:100vh;-webkit-font-smoothing:antialiased}
+
 #menuView{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 34%,#f2242c 0%,#d8131b 54%,#960a10 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:2rem;transition:opacity .45s ease,visibility .45s ease}
 #menuView.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .splash-crest{width:195px;height:215px;filter:drop-shadow(0 20px 36px rgba(0,0,0,.38));margin-bottom:1.4rem}
@@ -38,6 +39,7 @@ h1 .r{color:#e31b23}
 .m-num{width:44px;height:44px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;box-shadow:0 6px 14px rgba(227,27,35,.24)}
 .menu-card:nth-child(2) .m-num{background:linear-gradient(145deg,#0e4a9e,#093570);box-shadow:0 6px 14px rgba(14,74,158,.24)}
 .menu-card:nth-child(3) .m-num{background:linear-gradient(145deg,#f5a623,#d4820a);box-shadow:0 6px 14px rgba(212,130,10,.24)}
+.menu-card:nth-child(4) .m-num{background:linear-gradient(145deg,#16a34a,#15803d);box-shadow:0 6px 14px rgba(22,163,74,.24)}
 .m-title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:#10202e;line-height:1.15}
 .m-desc{font-size:.84rem;color:#5d7389;margin-top:.2rem;font-weight:500}
 .m-arrow{font-size:1.35rem;font-weight:800;color:#9db0c2}
@@ -48,6 +50,7 @@ h1 .r{color:#e31b23}
 .view{display:none}.view.active{display:block}
 .shead{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
 .shead .num{width:34px;height:34px;border-radius:11px;flex-shrink:0;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(227,27,35,.25)}
+.shead .num.green{background:linear-gradient(145deg,#16a34a,#15803d);box-shadow:0 6px 14px rgba(22,163,74,.25)}
 h2.sec-title{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#10202e}
 .shead p{color:#5d7389;font-size:.82rem;margin-left:auto;background:rgba(255,255,255,.8);padding:.4rem .9rem;border-radius:999px;border:1px solid #e2ebf5;font-weight:500}
 
@@ -114,6 +117,42 @@ tr:hover td{background:#f9fbff}
 .gc .a{color:#a86a00;font-weight:800}
 .gc.og{background:#fff5f5;border-color:#f6d0d0;color:#a82417;font-style:italic}
 .gc.og b{color:#a82417}
+
+/* COMMENTS */
+.comment-form{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem}
+.comment-form input,.comment-form textarea{
+  width:100%; border:1.5px solid #e2ebf5; border-radius:14px;
+  padding:.85rem 1rem; font-family:'Inter',sans-serif; font-size:.92rem;
+  background:#f8fbfe; color:#10202e; resize:vertical; outline:none;
+  transition:border-color .15s ease, background .15s ease;
+}
+.comment-form input:focus,.comment-form textarea:focus{
+  border-color:#0e4a9e; background:#fff;
+}
+.comment-form textarea{min-height:95px}
+.comment-form button{
+  align-self:flex-start; cursor:pointer;
+  background:linear-gradient(145deg,#e31b23,#b8121a);
+  color:#fff; border:none; border-radius:999px;
+  padding:.65rem 1.5rem; font-family:'Inter',sans-serif;
+  font-weight:800; font-size:.88rem;
+  box-shadow:0 8px 18px rgba(227,27,35,.24);
+  transition:transform .15s ease, opacity .15s ease;
+}
+.comment-form button:hover{transform:translateY(-2px)}
+.comment-list{display:flex;flex-direction:column;gap:.75rem}
+.comment-item{
+  background:#f8fbfe; border:1px solid #eaf1f8;
+  border-radius:15px; padding:.9rem 1.05rem;
+}
+.comment-head{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.5rem; margin-bottom:.35rem;
+}
+.comment-name{font-weight:800; font-size:.92rem; color:#0e4a9e}
+.comment-time{font-size:.72rem; color:#93a8bb; font-weight:500}
+.comment-text{font-size:.9rem; color:#26384a; line-height:1.55; white-space:pre-wrap}
+.comment-empty{color:#93a8bb; font-size:.88rem; font-style:italic; text-align:center; padding:1rem}
 
 footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-top:2rem}
 
@@ -195,6 +234,10 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
       </button>
       <button class="menu-card" onclick="showView('gaView')">
         <div class="m-left"><div class="m-num">3</div><div><div class="m-title">G/A per Match</div><div class="m-desc">Who scored and assisted each game</div></div></div>
+        <div class="m-arrow">→</div>
+      </button>
+      <button class="menu-card" onclick="showView('commentsView')">
+        <div class="m-left"><div class="m-num">4</div><div><div class="m-title">Comments</div><div class="m-desc">Leave a message &amp; see what others said</div></div></div>
         <div class="m-arrow">→</div>
       </button>
     </div>
@@ -319,6 +362,19 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
     </div>
   </div>
 
+  <div id="commentsView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+    <div class="shead"><div class="num green">4</div><h2 class="sec-title">Comments</h2><p>Leave a message &amp; see what others said</p></div>
+    <div class="card">
+      <div class="comment-form">
+        <input id="commentName" type="text" placeholder="Your name" maxlength="40">
+        <textarea id="commentText" placeholder="Write your comment..." maxlength="500"></textarea>
+        <button onclick="addComment()">Post Comment</button>
+      </div>
+      <div class="comment-list" id="commentList"></div>
+    </div>
+  </div>
+
   <footer>Little FC · ⚽ · 2025–26 Season</footer>
 </div>
 
@@ -336,15 +392,10 @@ function playMusic(){
     musicBtn.textContent = '🎵';
   });
 }
-
-// Try autoplay immediately
 playMusic();
 
-// Also start on the first user interaction anywhere (browsers require this for sound)
 function unlockAudioOnce(){
-  if(audio.paused){
-    playMusic();
-  }
+  if(audio.paused) playMusic();
   window.removeEventListener('click', unlockAudioOnce);
   window.removeEventListener('touchstart', unlockAudioOnce);
   window.removeEventListener('keydown', unlockAudioOnce);
@@ -363,6 +414,7 @@ function showView(id){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
+  if(id === 'commentsView') renderComments();
 }
 
 function toggleMusic(e){
@@ -376,6 +428,118 @@ function toggleMusic(e){
   }
 }
 
+/* ================= PROFANITY FILTER (site-wide) ================= */
+const BLOCKED_WORDS = [
+  "fuck","fucking","fucked","fucker","shit","shitting","shitty",
+  "bitch","bitches","asshole","assholes","bastard","cunt","cunts",
+  "dick","dicks","pussy","whore","slut","sluts",
+  "nigger","niggers","nigga","niggas","faggot","faggots",
+  "retard","retards","kike","spic","chink","wetback"
+];
+
+function maskProfanity(text){
+  if(!text) return text;
+  let clean = String(text);
+  BLOCKED_WORDS.forEach(word => {
+    const regex = new RegExp(`\\b${word}\\b`, 'gi');
+    clean = clean.replace(regex, match => '#'.repeat(match.length));
+  });
+  return clean;
+}
+
+/* ================= COMMENTS (works even in sandboxed previews) ================= */
+const COMMENT_KEY = 'littlefc_comments_v1';
+let memoryComments = [];
+
+function getComments(){
+  try {
+    const raw = localStorage.getItem(COMMENT_KEY);
+    if(raw){
+      memoryComments = JSON.parse(raw);
+    }
+    return memoryComments;
+  } catch(e) {
+    return memoryComments;
+  }
+}
+
+function saveComments(list){
+  memoryComments = list;
+  try {
+    localStorage.setItem(COMMENT_KEY, JSON.stringify(list));
+  } catch(e) {
+    // ignore if localStorage is blocked
+  }
+}
+
+function addComment(){
+  const nameInput = document.getElementById('commentName');
+  const textInput = document.getElementById('commentText');
+  const name = maskProfanity(nameInput.value.trim());
+  const text = maskProfanity(textInput.value.trim());
+
+  const msgBox = document.getElementById('commentMsg');
+  if(msgBox) msgBox.remove();
+
+  if(!name || !text){
+    const msg = document.createElement('div');
+    msg.id = 'commentMsg';
+    msg.style.cssText = 'background:#fde8e8;color:#b8121a;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+    msg.textContent = 'Please enter both your name and a comment.';
+    document.querySelector('.comment-form').prepend(msg);
+    return;
+  }
+
+  const comments = getComments();
+  comments.unshift({
+    name: name,
+    text: text,
+    time: new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'})
+  });
+  saveComments(comments);
+
+  nameInput.value = '';
+  textInput.value = '';
+  renderComments();
+
+  const ok = document.createElement('div');
+  ok.id = 'commentMsg';
+  ok.style.cssText = 'background:#e3f2ea;color:#0b6b3d;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+  ok.textContent = 'Comment posted!';
+  document.querySelector('.comment-form').prepend(ok);
+  setTimeout(()=>ok.remove(), 2500);
+}
+
+function renderComments(){
+  const list = document.getElementById('commentList');
+  const comments = getComments();
+
+  if(comments.length === 0){
+    list.innerHTML = '<div class="comment-empty">No comments yet — be the first to post one!</div>';
+    return;
+  }
+
+  list.innerHTML = comments.map(c => `
+    <div class="comment-item">
+      <div class="comment-head">
+        <span class="comment-name">${escapeHtml(maskProfanity(c.name))}</span>
+        <span class="comment-time">${escapeHtml(c.time)}</span>
+      </div>
+      <div class="comment-text">${escapeHtml(maskProfanity(c.text))}</div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+renderComments();
 document.body.style.overflow='hidden';
 </script>
 </body>
