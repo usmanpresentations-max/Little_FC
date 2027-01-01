@@ -3,204 +3,448 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Little FC · 2025–26 Stats</title>
+<title>Little FC · 2025–26 Team Stats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:linear-gradient(160deg,#f3f6fb,#e3ebf6);min-height:100vh;padding:1.5rem 1rem 2.5rem;color:#10202e}
-.wrap{max-width:1150px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
-.brand{display:flex;align-items:center;gap:.9rem}
-.crest{width:72px;height:80px;flex-shrink:0;filter:drop-shadow(0 8px 14px rgba(9,53,112,.3))}
-h1{font-size:1.9rem;font-weight:900;letter-spacing:-.03em;line-height:1}
-h1 .r{color:#e31b23}h1 .b{color:#0e4a9e}
-.sub{font-size:.72rem;color:#5d7389;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-top:.25rem}
-.season{background:#fff;padding:.6rem 1.3rem;border-radius:40px;font-weight:800;font-size:.9rem;color:#093570;border:2px solid rgba(14,74,158,.14)}
-.season::before{content:"●";color:#1fae6b;margin-right:.45rem}
+*{margin:0;padding:0;box-sizing:border-box}
 
-/* MENU */
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:2rem}
-.menu-btn{background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:1.6rem 1.4rem;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(9,35,70,.07);transition:transform .15s ease,box-shadow .15s ease;position:relative;overflow:hidden}
-.menu-btn::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e31b23 0 50%,#0e4a9e 50% 100%)}
-.menu-btn:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(9,35,70,.12)}
-.menu-btn .m-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;margin-bottom:.9rem}
-.menu-btn:nth-child(2) .m-icon{background:linear-gradient(145deg,#0e4a9e,#093570)}
-.menu-btn:nth-child(3) .m-icon{background:linear-gradient(145deg,#f5a623,#d4820a)}
-.menu-btn h2{font-size:1.25rem;font-weight:800;margin-bottom:.35rem}
-.menu-btn p{font-size:.84rem;color:#5d7389;font-weight:500}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:#f3f6fb;
+  color:#10202e;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+#menuView{
+  position:fixed; inset:0; z-index:100;
+  background:
+    radial-gradient(circle at 50% 34%, #f2242c 0%, #d8131b 54%, #960a10 100%);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  cursor:pointer; text-align:center; padding:2rem;
+  transition:opacity .45s ease, visibility .45s ease;
+}
+#menuView.hidden{opacity:0; visibility:hidden; pointer-events:none}
 
-/* BACK BUTTON */
-.back-btn{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid #e2ebf5;padding:.5rem 1.1rem;border-radius:30px;font-weight:700;font-size:.85rem;color:#093570;cursor:pointer;margin-bottom:1.2rem;box-shadow:0 4px 12px rgba(9,35,70,.05)}
+.splash-crest{
+  width:195px; height:215px;
+  filter:drop-shadow(0 20px 36px rgba(0,0,0,.38));
+  margin-bottom:1.4rem;
+}
+.splash-title{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(2.8rem,8vw,4.6rem);
+  font-weight:700; letter-spacing:.07em;
+  color:#fff; text-transform:uppercase; line-height:1;
+  text-shadow:0 6px 22px rgba(0,0,0,.3);
+}
+.splash-sub{
+  font-size:clamp(.78rem,2vw,.96rem);
+  font-weight:600; letter-spacing:.32em;
+  color:rgba(255,255,255,.82);
+  text-transform:uppercase; margin-top:.7rem;
+}
+.click-prompt{
+  margin-top:3.4rem;
+  font-size:.8rem; font-weight:700;
+  letter-spacing:.34em; text-transform:uppercase;
+  color:rgba(255,255,255,.8);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:.42}
+  50%{opacity:1}
+}
+
+/* MUSIC BUTTON */
+#musicBtn{
+  position:fixed; top:1rem; right:1rem; z-index:90;
+  width:44px; height:44px; border-radius:50%;
+  background:#fff; border:1.5px solid rgba(14,74,158,.2);
+  color:#093570; font-size:1.15rem;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; box-shadow:0 6px 18px rgba(9,35,70,.14);
+  transition:transform .15s ease, background .15s ease;
+}
+#musicBtn:hover{transform:scale(1.08)}
+#musicBtn.muted{opacity:.5}
+
+/* MAIN SITE */
+#mainSite{
+  max-width:1120px; margin:0 auto;
+  padding:1.75rem 1.25rem 3.5rem;
+  font-family:'Inter',system-ui,sans-serif;
+}
+header{
+  display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; gap:1rem;
+  padding-bottom:1.1rem; margin-bottom:1.5rem;
+  border-bottom:2px solid #111c26;
+}
+.brand{display:flex; align-items:center; gap:.85rem}
+.crest{width:56px; height:62px; flex-shrink:0}
+h1{
+  font-family:'Oswald',sans-serif;
+  font-size:2.05rem; font-weight:700;
+  letter-spacing:.03em; text-transform:uppercase;
+  line-height:1; color:#111c26;
+}
+h1 .r{color:#e31b23}
+.season{
+  font-size:.82rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:#093570; background:#fff;
+  border:1.5px solid rgba(14,74,158,.2);
+  padding:.48rem 1.05rem; border-radius:999px;
+  box-shadow:0 4px 12px rgba(14,74,158,.06);
+}
+.season::before{content:"●"; color:#1fae6b; margin-right:.45rem}
+
+.menu-stack{
+  display:flex; flex-direction:column; gap:.9rem;
+  max-width:720px; margin:1rem auto 0;
+}
+.menu-card{
+  width:100%; text-align:left; cursor:pointer;
+  background:#fff;
+  border:1.5px solid rgba(14,74,158,.14);
+  border-radius:22px; padding:1.35rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  box-shadow:0 12px 30px rgba(9,35,70,.07);
+}
+.menu-card:hover{
+  transform:translateY(-3px);
+  border-color:#e31b23;
+  box-shadow:0 18px 38px rgba(9,35,70,.12);
+}
+.m-left{display:flex; align-items:center; gap:1rem}
+.m-num{
+  width:44px; height:44px; flex-shrink:0; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Oswald',sans-serif; font-weight:700; font-size:1.25rem;
+  background:linear-gradient(145deg,#e31b23,#b8121a);
+  color:#fff; box-shadow:0 6px 14px rgba(227,27,35,.24);
+}
+.menu-card:nth-child(2) .m-num{
+  background:linear-gradient(145deg,#0e4a9e,#093570);
+  box-shadow:0 6px 14px rgba(14,74,158,.24);
+}
+.menu-card:nth-child(3) .m-num{
+  background:linear-gradient(145deg,#f5a623,#d4820a);
+  box-shadow:0 6px 14px rgba(212,130,10,.24);
+}
+.m-title{font-size:1.3rem; font-weight:800; letter-spacing:-.02em; color:#10202e; line-height:1.15}
+.m-desc{font-size:.84rem; color:#5d7389; margin-top:.2rem; font-weight:500}
+.m-arrow{font-size:1.35rem; font-weight:800; color:#9db0c2}
+
+.back-btn{
+  display:inline-flex; align-items:center; gap:.45rem;
+  background:#fff; border:1px solid #e2ebf5; border-radius:999px;
+  padding:.5rem 1.1rem; cursor:pointer;
+  font-size:.84rem; font-weight:700; color:#093570;
+  margin-bottom:1.3rem; box-shadow:0 4px 12px rgba(9,35,70,.05);
+  transition:background .15s ease;
+}
 .back-btn:hover{background:#f2f6fb}
 
-/* VIEWS */
 .view{display:none}
 .view.active{display:block}
 
-.legend{background:#fff;border-radius:18px;padding:.9rem 1.1rem;margin-bottom:1.25rem;border:1px solid #e4edf6;font-size:.83rem;color:#3c546a;line-height:1.8}
+.shead{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-bottom:1.1rem}
+.shead .num{
+  width:34px; height:34px; border-radius:11px; flex-shrink:0;
+  background:linear-gradient(145deg,#e31b23,#b8121a);
+  color:#fff; font-weight:800; font-size:.9rem;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 14px rgba(227,27,35,.25);
+}
+h2.sec-title{font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:#10202e}
+.shead p{
+  color:#5d7389; font-size:.82rem; margin-left:auto;
+  background:rgba(255,255,255,.8); padding:.4rem .9rem;
+  border-radius:999px; border:1px solid #e2ebf5; font-weight:500;
+}
+
+.card{
+  background:#fff; border-radius:24px; padding:1.3rem 1.45rem;
+  box-shadow:0 14px 34px rgba(9,35,70,.07);
+  border:1px solid rgba(255,255,255,.9);
+  position:relative; overflow:hidden;
+  margin-bottom:1.25rem;
+}
+.card::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:4px;
+  background:linear-gradient(90deg,#e31b23 0 50%,#0e4a9e 50% 100%);
+}
+.subhead{display:flex; align-items:center; gap:.55rem; font-size:1.02rem; font-weight:800; margin-bottom:.85rem; color:#10202e}
+.subhead .dot{width:10px; height:10px; border-radius:50%; background:#0e4a9e; box-shadow:0 0 0 4px rgba(14,74,158,.12)}
+.subhead.gk .dot{background:#d4820a; box-shadow:0 0 0 4px rgba(212,130,10,.15)}
+
+.legend{
+  background:#fff; border-radius:18px; padding:1rem 1.2rem;
+  margin-bottom:1.25rem; border:1px solid #e4edf6;
+  box-shadow:0 8px 22px rgba(9,35,70,.04);
+  font-size:.85rem; color:#3c546a; line-height:1.8;
+}
 .legend b{color:#10202e}
-.pill{display:inline-block;font-size:.68rem;font-weight:800;padding:.1rem .45rem;border-radius:20px;margin:0 .1rem}
-.p1{background:#fde8e8;color:#b8121a}.p2{background:#fff1d6;color:#96650a}.p3{background:#e6effb;color:#093570}
-.s{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:#0e4a9e;color:#fff;font-size:.66rem;font-weight:900;vertical-align:middle}
-.sec{margin-bottom:2.2rem}
-.shead{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem}
-.num{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#e31b23,#b8121a);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
-h2.sec-title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
-.shead p{color:#5d7389;font-size:.8rem;margin-left:auto;background:rgba(255,255,255,.75);padding:.4rem .85rem;border-radius:30px;border:1px solid #e2ebf5;font-weight:500}
-.card{background:#fff;border-radius:22px;padding:1.2rem 1.3rem;box-shadow:0 12px 30px rgba(9,35,70,.07);border:1px solid rgba(255,255,255,.9);position:relative;overflow:hidden;margin-bottom:1.1rem}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e31b23 0 50%,#0e4a9e 50% 100%)}
-.subhead{display:flex;align-items:center;gap:.55rem;font-size:1rem;font-weight:800;margin-bottom:.8rem}
-.dot{width:10px;height:10px;border-radius:50%;background:#0e4a9e;box-shadow:0 0 0 4px rgba(14,74,158,.12)}
-.dot.g{background:#d4820a;box-shadow:0 0 0 4px rgba(212,130,10,.15)}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;padding:.65rem .6rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:#7c93a8;font-weight:700;border-bottom:1px solid #e8eef5;white-space:nowrap}
-td{padding:.75rem .6rem;border-bottom:1px solid #f1f5fa;font-weight:500;font-size:.9rem}
+.pill{display:inline-block; font-size:.68rem; font-weight:800; padding:.1rem .45rem; border-radius:20px; margin:0 .1rem}
+.pill-red{background:#fde8e8; color:#b8121a}
+.pill-blue{background:#e6effb; color:#093570}
+.tag-sub{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:18px; height:18px; border-radius:6px;
+  background:#0e4a9e; color:#fff;
+  font-size:.66rem; font-weight:900; vertical-align:middle;
+}
+
+table{width:100%; border-collapse:collapse}
+th{
+  text-align:left; padding:.65rem .6rem;
+  font-size:.68rem; text-transform:uppercase; letter-spacing:.07em;
+  color:#7c93a8; font-weight:700;
+  border-bottom:1px solid #e8eef5; white-space:nowrap;
+}
+td{padding:.78rem .6rem; border-bottom:1px solid #f1f5fa; font-weight:500; font-size:.9rem; color:#10202e}
 tr:last-child td{border-bottom:none}
-.pc{display:flex;align-items:center;gap:.55rem;font-weight:700;flex-wrap:wrap}
-.av{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;color:#fff;background:linear-gradient(145deg,#0e4a9e,#093570)}
-.av.g{background:linear-gradient(145deg,#f5a623,#d4820a)}
-.av.l{background:linear-gradient(145deg,#9fb0c0,#7b8d9e)}
-.pos{font-size:.64rem;font-weight:800;padding:.2rem .5rem;border-radius:20px;background:#e6effb;color:#093570;text-transform:uppercase;white-space:nowrap}
-.pos.g{background:#fff1d6;color:#96650a}
-.tl{font-size:.62rem;font-weight:800;padding:.15rem .4rem;border-radius:20px;background:#fde8e8;color:#b8121a}
-.tn{font-size:.62rem;font-weight:800;padding:.15rem .4rem;border-radius:20px;background:#fff1d6;color:#96650a}
-.badge{display:inline-block;min-width:50px;text-align:center;background:linear-gradient(145deg,#0e4a9e,#093570);color:#fff;padding:.28rem .8rem;border-radius:30px;font-weight:800;font-size:.85rem}
+tr:hover td{background:#f9fbff}
+
+.pc{display:flex; align-items:center; gap:.55rem; font-weight:700; flex-wrap:wrap}
+.rk{font-size:.74rem; font-weight:800; color:#9db0c2; min-width:15px}
+.av{
+  width:32px; height:32px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:.72rem; color:#fff;
+  background:linear-gradient(145deg,#0e4a9e,#093570);
+}
+.av.gk{background:linear-gradient(145deg,#f5a623,#d4820a)}
+.av.left{background:linear-gradient(145deg,#9fb0c0,#7b8d9e)}
+
+.pos{
+  font-size:.64rem; font-weight:800; letter-spacing:.04em;
+  padding:.2rem .5rem; border-radius:20px; text-transform:uppercase;
+  background:#e6effb; color:#093570; white-space:nowrap;
+}
+.pos.gk{background:#fff1d6; color:#96650a}
+
+.tag-left{font-size:.62rem; font-weight:800; padding:.15rem .4rem; border-radius:20px; background:#fde8e8; color:#b8121a}
+.tag-loan{font-size:.62rem; font-weight:800; padding:.15rem .4rem; border-radius:20px; background:#fff1d6; color:#96650a}
+
+.badge{
+  display:inline-block; min-width:50px; text-align:center;
+  background:linear-gradient(145deg,#0e4a9e,#093570);
+  color:#fff; padding:.28rem .8rem; border-radius:30px;
+  font-weight:800; font-size:.85rem;
+}
 .badge.neg{background:linear-gradient(145deg,#d33a2a,#a82417)}
 .badge.top{background:linear-gradient(145deg,#e31b23,#b8121a)}
 .badge.gold{background:linear-gradient(145deg,#f5a623,#d4820a)}
-.badge.z{background:#e8eef5;color:#7c93a8}
-.rk{font-size:.72rem;font-weight:800;color:#9db0c2;min-width:15px}
-.strip{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
-.chip{font-size:.78rem;font-weight:700;padding:.35rem .85rem;border-radius:30px;background:#f2f6fb;color:#46607a;border:1px solid #e4edf6}
-.mlist{display:flex;flex-direction:column;gap:.6rem}
-.mrow{display:flex;align-items:center;gap:.85rem;padding:.8rem .95rem;border-radius:15px;background:#f8fbfe;border:1px solid #eaf1f8}
-.rp{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;color:#fff}
-.w{background:linear-gradient(145deg,#26b06f,#17864f)}.l{background:linear-gradient(145deg,#e31b23,#b8121a)}
-.mt{flex:1;font-weight:700;font-size:.92rem}
-.mt .op{color:#5d7389;font-weight:500}
-.mt .sb{display:block;font-size:.72rem;color:#93a8bb;font-weight:500;margin-top:.1rem}
-.sc{font-weight:900;font-size:1rem;background:#fff;padding:.3rem .9rem;border-radius:30px;border:1.5px solid #e2ebf5;white-space:nowrap}
-.sc.wb{border-color:#b8e6cf;color:#12744a}.sc.lb{border-color:#f6c9c4;color:#a82417}
-.mga{margin-bottom:.75rem;padding:.85rem 1rem;border-radius:15px;background:#f8fbfe;border:1px solid #eaf1f8}
+.badge.z{background:#e8eef5; color:#7c93a8}
+
+.strip{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem}
+.chip{font-size:.78rem; font-weight:700; padding:.35rem .85rem; border-radius:30px; background:#f2f6fb; color:#46607a; border:1px solid #e4edf6}
+.mlist{display:flex; flex-direction:column; gap:.6rem}
+.mrow{display:flex; align-items:center; gap:.85rem; padding:.8rem .95rem; border-radius:15px; background:#f8fbfe; border:1px solid #eaf1f8}
+.rp{
+  width:34px; height:34px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:.88rem; color:#fff;
+}
+.rp.w{background:linear-gradient(145deg,#26b06f,#17864f)}
+.rp.l{background:linear-gradient(145deg,#e31b23,#b8121a)}
+.mt{flex:1; font-weight:700; font-size:.92rem}
+.mt .op{color:#5d7389; font-weight:500}
+.mt .sb{display:block; font-size:.72rem; color:#93a8bb; font-weight:500; margin-top:.1rem}
+.sc{font-weight:900; font-size:1rem; background:#fff; padding:.3rem .9rem; border-radius:30px; border:1.5px solid #e2ebf5; white-space:nowrap}
+.sc.wb{border-color:#b8e6cf; color:#12744a}
+.sc.lb{border-color:#f6c9c4; color:#a82417}
+
+.mga{margin-bottom:.75rem; padding:.85rem 1rem; border-radius:15px; background:#f8fbfe; border:1px solid #eaf1f8}
 .mga:last-child{margin-bottom:0}
-.mgh{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.5rem}
-.ob{background:linear-gradient(145deg,#0e4a9e,#093570);color:#fff;font-weight:800;font-size:.72rem;padding:.22rem .7rem;border-radius:20px}
-.ss{font-weight:800;font-size:.85rem}
-.gl{display:flex;flex-wrap:wrap;gap:.4rem}
-.gc{background:#fff;border:1px solid #e2ecf7;padding:.35rem .8rem;border-radius:30px;font-size:.82rem;font-weight:500;color:#1b3a4f}
-.gc b{font-weight:800;color:#10202e}
-.gc .g{color:#12744a;font-weight:800}.gc .a{color:#a86a00;font-weight:800}
-.gc.og{background:#fff5f5;border-color:#f6d0d0;color:#a82417;font-style:italic}
+.mgh{display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; margin-bottom:.5rem}
+.ob{background:linear-gradient(145deg,#0e4a9e,#093570); color:#fff; font-weight:800; font-size:.72rem; padding:.22rem .7rem; border-radius:20px}
+.ss{font-weight:800; font-size:.85rem}
+.gl{display:flex; flex-wrap:wrap; gap:.4rem}
+.gc{background:#fff; border:1px solid #e2ecf7; padding:.35rem .8rem; border-radius:30px; font-size:.82rem; font-weight:500; color:#1b3a4f}
+.gc b{font-weight:800; color:#10202e}
+.gc .g{color:#12744a; font-weight:800}
+.gc .a{color:#a86a00; font-weight:800}
+.gc.og{background:#fff5f5; border-color:#f6d0d0; color:#a82417; font-style:italic}
 .gc.og b{color:#a82417}
-footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-top:1.5rem}
-@media(max-width:700px){body{padding:1.2rem .8rem 2rem}h1{font-size:1.5rem}.crest{width:54px;height:60px}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}}
+
+footer{text-align:center; color:#8ba0b4; font-size:.78rem; font-weight:500; margin-top:2rem}
+
+@media(max-width:700px){
+  th:nth-child(3),td:nth-child(3),
+  th:nth-child(4),td:nth-child(4){display:none}
+  .splash-crest{width:155px; height:170px}
+  h1{font-size:1.65rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <div class="brand">
-    <svg class="crest" viewBox="0 0 200 222" xmlns="http://www.w3.org/2000/svg">
-      <defs><clipPath id="c"><path d="M100 14C77 26 50 28 26 26C24 96 32 150 100 208C168 150 176 96 174 26C150 28 123 26 100 14Z"/></clipPath></defs>
-      <path d="M100 6C76 20 45 22 18 19C14 98 22 156 100 218C178 156 186 98 182 19C155 22 124 20 100 6Z" fill="#fff"/>
-      <path d="M100 12C77 25 48 27 24 24C21 96 30 151 100 211C170 151 179 96 176 24C152 27 123 25 100 12Z" fill="#0e4a9e"/>
-      <g clip-path="url(#c)">
-        <rect width="200" height="106" fill="#e31b23"/>
-        <rect y="106" width="200" height="130" fill="#0e4a9e"/>
-        <path id="a" d="M36 80Q100 38 164 80" fill="none"/>
-        <text fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="27" letter-spacing="2"><textPath href="#a" startOffset="50%" text-anchor="middle">LITTLE</textPath></text>
-        <g transform="translate(100 108)">
-          <circle r="25" fill="#fff" stroke="#0a0a0a" stroke-width="3.5"/>
-          <polygon points="0,-12 11,-4 7,9 -7,9 -11,-4" fill="#0a0a0a"/>
-          <path d="M0-12V-25M11-4L23-7M7 9L15 19M-7 9L-15 19M-11-4L-23-7" stroke="#0a0a0a" stroke-width="3"/>
-        </g>
-        <text x="100" y="172" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="64">FC</text>
-        <path d="M76 196Q100 176 124 196V218Q100 198 76 218Z" fill="#dfeaf7"/>
+<!-- LOFI AUDIO + TOGGLE -->
+<audio id="lofiAudio" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=lofi-chill-medium-version-159456.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+
+<!-- ================= MAIN MENU SPLASH ================= -->
+<div id="menuView" onclick="enterSite()">
+  <svg class="splash-crest" viewBox="0 0 200 222" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="c"><path d="M100 14C77 26 50 28 26 26C24 96 32 150 100 208C168 150 176 96 174 26C150 28 123 26 100 14Z"/></clipPath></defs>
+    <path d="M100 6C76 20 45 22 18 19C14 98 22 156 100 218C178 156 186 98 182 19C155 22 124 20 100 6Z" fill="#fff"/>
+    <path d="M100 12C77 25 48 27 24 24C21 96 30 151 100 211C170 151 179 96 176 24C152 27 123 25 100 12Z" fill="#0e4a9e"/>
+    <g clip-path="url(#c)">
+      <rect width="200" height="106" fill="#e31b23"/>
+      <rect y="106" width="200" height="130" fill="#0e4a9e"/>
+      <path id="a" d="M36 80Q100 38 164 80" fill="none"/>
+      <text fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="27" letter-spacing="2"><textPath href="#a" startOffset="50%" text-anchor="middle">LITTLE</textPath></text>
+      <g transform="translate(100 108)">
+        <circle r="25" fill="#fff" stroke="#0a0a0a" stroke-width="3.5"/>
+        <polygon points="0,-12 11,-4 7,9 -7,9 -11,-4" fill="#0a0a0a"/>
+        <path d="M0-12V-25M11-4L23-7M7 9L15 19M-7 9L-15 19M-11-4L-23-7" stroke="#0a0a0a" stroke-width="3"/>
       </g>
-    </svg>
-    <div>
-      <h1><span class="r">LITTLE</span> <span class="b">FC</span></h1>
-      <div class="sub">Team Stats Hub</div>
-    </div>
-  </div>
-  <div class="season">2025–26 Season</div>
-</header>
-
-<!-- ================= MAIN MENU ================= -->
-<div id="menuView" class="view active">
-  <div class="menu-grid">
-    <button class="menu-btn" onclick="showView('pointsView')">
-      <div class="m-icon">1</div>
-      <h2>Player Points</h2>
-      <p>Outfield &amp; Goalkeepers scored separately</p>
-    </button>
-    <button class="menu-btn" onclick="showView('matchView')">
-      <div class="m-icon">2</div>
-      <h2>Match Log</h2>
-      <p>All 8 games · Wins, losses &amp; scores</p>
-    </button>
-    <button class="menu-btn" onclick="showView('gaView')">
-      <div class="m-icon">3</div>
-      <h2>G/A per Match</h2>
-      <p>Who scored and assisted each game</p>
-    </button>
-  </div>
-  <div class="legend">
-    <b>Quick guide:</b><br>
-    <span class="pill p3">⚽ OUT</span> Goal or assist = <b>1 point</b> &nbsp;·&nbsp;
-    <span class="pill p3">🧤 GK</span> Clean sheet = <b>+8</b>, Conceded = <b>−0.5</b> &nbsp;·&nbsp;
-    <span class="pill p1">❌</span> Left team &nbsp;·&nbsp;
-    <span class="pill p2">L</span> Loan &nbsp;·&nbsp;
-    <span class="s">S</span> Super sub
-  </div>
+      <text x="100" y="172" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="64">FC</text>
+      <path d="M76 196Q100 176 124 196V218Q100 198 76 218Z" fill="#dfeaf7"/>
+    </g>
+  </svg>
+  <div class="splash-title">Little FC</div>
+  <div class="splash-sub">2025–26 Team Stats</div>
+  <div class="click-prompt">Click to continue</div>
 </div>
 
-<!-- ================= 1. PLAYER POINTS VIEW ================= -->
-<div id="pointsView" class="view">
-  <button class="back-btn" onclick="showView('menuView')">← Back to Menu</button>
-  <section class="sec">
-    <div class="shead"><div class="num">1</div><h2 class="sec-title">Player Points</h2><p>Outfield &amp; Goalkeepers scored separately</p></div>
+<!-- ================= MAIN SITE ================= -->
+<div id="mainSite">
+
+  <header>
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 200 222" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="c2"><path d="M100 14C77 26 50 28 26 26C24 96 32 150 100 208C168 150 176 96 174 26C150 28 123 26 100 14Z"/></clipPath></defs>
+        <path d="M100 6C76 20 45 22 18 19C14 98 22 156 100 218C178 156 186 98 182 19C155 22 124 20 100 6Z" fill="#fff"/>
+        <path d="M100 12C77 25 48 27 24 24C21 96 30 151 100 211C170 151 179 96 176 24C152 27 123 25 100 12Z" fill="#0e4a9e"/>
+        <g clip-path="url(#c2)">
+          <rect width="200" height="106" fill="#e31b23"/>
+          <rect y="106" width="200" height="130" fill="#0e4a9e"/>
+          <path id="a2" d="M36 80Q100 38 164 80" fill="none"/>
+          <text fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="27" letter-spacing="2"><textPath href="#a2" startOffset="50%" text-anchor="middle">LITTLE</textPath></text>
+          <g transform="translate(100 108)">
+            <circle r="25" fill="#fff" stroke="#0a0a0a" stroke-width="3.5"/>
+            <polygon points="0,-12 11,-4 7,9 -7,9 -11,-4" fill="#0a0a0a"/>
+            <path d="M0-12V-25M11-4L23-7M7 9L15 19M-7 9L-15 19M-11-4L-23-7" stroke="#0a0a0a" stroke-width="3"/>
+          </g>
+          <text x="100" y="172" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial" font-weight="900" font-size="64">FC</text>
+          <path d="M76 196Q100 176 124 196V218Q100 198 76 218Z" fill="#dfeaf7"/>
+        </g>
+      </svg>
+      <h1><span class="r">LITTLE</span> FC</h1>
+    </div>
+    <div class="season">2025–26 Season</div>
+  </header>
+
+  <div id="homeView" class="view active">
+    <div class="menu-stack">
+      <button class="menu-card" onclick="showView('pointsView')">
+        <div class="m-left">
+          <div class="m-num">1</div>
+          <div>
+            <div class="m-title">Player Points</div>
+            <div class="m-desc">Outfield &amp; Goalkeepers scored separately</div>
+          </div>
+        </div>
+        <div class="m-arrow">→</div>
+      </button>
+
+      <button class="menu-card" onclick="showView('matchView')">
+        <div class="m-left">
+          <div class="m-num">2</div>
+          <div>
+            <div class="m-title">Match Log</div>
+            <div class="m-desc">All 8 games · Wins, losses &amp; scores</div>
+          </div>
+        </div>
+        <div class="m-arrow">→</div>
+      </button>
+
+      <button class="menu-card" onclick="showView('gaView')">
+        <div class="m-left">
+          <div class="m-num">3</div>
+          <div>
+            <div class="m-title">G/A per Match</div>
+            <div class="m-desc">Who scored and assisted each game</div>
+          </div>
+        </div>
+        <div class="m-arrow">→</div>
+      </button>
+    </div>
+  </div>
+
+  <div id="pointsView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+
+    <div class="legend">
+      <b>Quick Guide:</b><br>
+      <span class="pill pill-blue">⚽ OUT</span> Every goal or assist = <b>1 point</b>.<br>
+      <span class="pill pill-blue">🧤 GK</span> Clean sheet = <b>+8 points</b> · Goal conceded = <b>−0.5 points</b>.<br>
+      <span class="pill pill-red">❌</span> Player has <b>left the team</b> &nbsp;·&nbsp;
+      <span class="pill">L</span> Player is a <b>loan</b> &nbsp;·&nbsp;
+      <span class="tag-sub">S</span> <b>Super sub</b>.<br>
+      Positions are shown as <b>RW/LW</b> etc. Own goals are shown as <b>OG</b>.
+    </div>
+
+    <div class="shead">
+      <div class="num">1</div>
+      <h2 class="sec-title">Player Points</h2>
+      <p>Outfield &amp; Goalkeepers scored separately</p>
+    </div>
+
     <div class="card">
       <div class="subhead"><span class="dot"></span> Outfield Players</div>
       <table>
         <thead><tr><th>Player</th><th>Position</th><th>Goals</th><th>Assists</th><th>Points</th></tr></thead>
         <tbody>
-          <tr><td><div class="pc"><span class="rk">1</span><div class="av">NA</div><span>Naman</span><span class="tn">L · Parttime-FC</span></div></td><td><span class="pos">LW/RW</span></td><td>16</td><td>3</td><td><span class="badge top">19</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">1</span><div class="av">NA</div><span>Naman</span><span class="tag-loan">L · Parttime-FC</span></div></td><td><span class="pos">LW/RW</span></td><td>16</td><td>3</td><td><span class="badge top">19</span></td></tr>
           <tr><td><div class="pc"><span class="rk">2</span><div class="av">EA</div><span>Eavan</span></div></td><td><span class="pos">RW/ST</span></td><td>14</td><td>2</td><td><span class="badge">16</span></td></tr>
           <tr><td><div class="pc"><span class="rk">3</span><div class="av">US</div><span>Usman</span></div></td><td><span class="pos">RW/LW</span></td><td>12</td><td>3</td><td><span class="badge">15</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">4</span><div class="av l">SA</div><span>Sandip ❌</span><span class="s">S</span><span class="tl">LEFT</span></div></td><td><span class="pos">CB</span></td><td>5</td><td>4</td><td><span class="badge">9</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">5</span><div class="av">SE</div><span>Sehaj</span><span class="tn">L · Parttime-FC</span></div></td><td><span class="pos">LW/RW</span></td><td>3</td><td>4</td><td><span class="badge">7</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">6</span><div class="av">TE</div><span>Tevin</span><span class="s">S</span></div></td><td><span class="pos">LW/RW</span></td><td>2</td><td>3</td><td><span class="badge">5</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">7</span><div class="av l">JA</div><span>Jaden ❌</span><span class="s">S</span><span class="tl">LEFT</span></div></td><td><span class="pos">CB</span></td><td>4</td><td>0</td><td><span class="badge">4</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">4</span><div class="av left">SA</div><span>Sandip ❌</span><span class="tag-sub">S</span><span class="tag-left">LEFT</span></div></td><td><span class="pos">CB</span></td><td>5</td><td>4</td><td><span class="badge">9</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">5</span><div class="av">SE</div><span>Sehaj</span><span class="tag-loan">L · Parttime-FC</span></div></td><td><span class="pos">LW/RW</span></td><td>3</td><td>4</td><td><span class="badge">7</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">6</span><div class="av">TE</div><span>Tevin</span><span class="tag-sub">S</span></div></td><td><span class="pos">LW/RW</span></td><td>2</td><td>3</td><td><span class="badge">5</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">7</span><div class="av left">JA</div><span>Jaden ❌</span><span class="tag-sub">S</span><span class="tag-left">LEFT</span></div></td><td><span class="pos">CB</span></td><td>4</td><td>0</td><td><span class="badge">4</span></td></tr>
           <tr><td><div class="pc"><span class="rk">8</span><div class="av">LE</div><span>Leon</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>3</td><td><span class="badge">4</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">9</span><div class="av l">VI</div><span>Vincent ❌</span><span class="tl">LEFT</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>3</td><td><span class="badge">4</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">10</span><div class="av">SH</div><span>Shayan</span><span class="tn">L · Tuen-Mun-Rangers</span></div></td><td><span class="pos">LW/RW</span></td><td>2</td><td>0</td><td><span class="badge">2</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">9</span><div class="av left">VI</div><span>Vincent ❌</span><span class="tag-left">LEFT</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>3</td><td><span class="badge">4</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">10</span><div class="av">SH</div><span>Shayan</span><span class="tag-loan">L · Tuen-Mun-Rangers</span></div></td><td><span class="pos">LW/RW</span></td><td>2</td><td>0</td><td><span class="badge">2</span></td></tr>
           <tr><td><div class="pc"><span class="rk">11</span><div class="av">JU</div><span>Justin</span></div></td><td><span class="pos">CB</span></td><td>1</td><td>0</td><td><span class="badge">1</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">12</span><div class="av">HI</div><span>Hisham</span><span class="tn">L · Zero-Tactics-FC</span></div></td><td><span class="pos">CB/CM</span></td><td>0</td><td>0</td><td><span class="badge z">0</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">12</span><div class="av">HI</div><span>Hisham</span><span class="tag-loan">L · Zero-Tactics-FC</span></div></td><td><span class="pos">CB/CM</span></td><td>0</td><td>0</td><td><span class="badge z">0</span></td></tr>
           <tr><td><div class="pc"><span class="rk">13</span><div class="av">ZA</div><span>Zawar</span></div></td><td><span class="pos">ST</span></td><td>0</td><td>0</td><td><span class="badge z">0</span></td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="card">
-      <div class="subhead"><span class="dot g"></span> Goalkeepers</div>
+      <div class="subhead gk"><span class="dot"></span> Goalkeepers</div>
       <table>
         <thead><tr><th>Player</th><th>Clean sheets (+8)</th><th>Conceded (−0.5)</th><th>GK Points</th></tr></thead>
         <tbody>
-          <tr><td><div class="pc"><span class="rk">1</span><div class="av g">ZE</div><span>Zerik</span><span class="pos g">GK</span></div></td><td>2</td><td>55</td><td><span class="badge neg">−11.5</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">2</span><div class="av g">AN</div><span>Andrei</span><span class="pos g">GK</span></div></td><td>0</td><td>7</td><td><span class="badge neg">−3.5</span></td></tr>
-          <tr><td><div class="pc"><span class="rk">3</span><div class="av g">JU</div><span>Justin</span><span class="pos g">CB/GK</span><span class="tn" style="background:#eef2f7;color:#6b7f92">No GK debut</span></div></td><td>—</td><td>—</td><td><span class="badge z">0</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">1</span><div class="av gk">ZE</div><span>Zerik</span><span class="pos gk">GK</span></div></td><td>2</td><td>55</td><td><span class="badge neg">−11.5</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">2</span><div class="av gk">AN</div><span>Andrei</span><span class="pos gk">GK</span></div></td><td>0</td><td>7</td><td><span class="badge neg">−3.5</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">3</span><div class="av gk">JU</div><span>Justin</span><span class="pos gk">CB/GK</span><span class="tag-loan" style="background:#eef2f7;color:#6b7f92">No GK debut</span></div></td><td>—</td><td>—</td><td><span class="badge z">0</span></td></tr>
         </tbody>
       </table>
     </div>
-  </section>
-</div>
+  </div>
 
-<!-- ================= 2. MATCH LOG VIEW ================= -->
-<div id="matchView" class="view">
-  <button class="back-btn" onclick="showView('menuView')">← Back to Menu</button>
-  <section class="sec">
-    <div class="shead"><div class="num">2</div><h2 class="sec-title">Match Log</h2><p>All 8 games · Little FC score first</p></div>
+  <div id="matchView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+    <div class="shead">
+      <div class="num">2</div>
+      <h2 class="sec-title">Match Log</h2>
+      <p>All 8 games · Little FC score first</p>
+    </div>
     <div class="card">
       <div class="strip">
         <div class="chip">Played <b>8</b></div>
@@ -218,14 +462,15 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
         <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Rangers-FC</span><span class="sb">Match 8</span></div><div class="sc lb">12–24</div></div>
       </div>
     </div>
-  </section>
-</div>
+  </div>
 
-<!-- ================= 3. G/A PER MATCH VIEW ================= -->
-<div id="gaView" class="view">
-  <button class="back-btn" onclick="showView('menuView')">← Back to Menu</button>
-  <section class="sec">
-    <div class="shead"><div class="num">3</div><h2 class="sec-title">Goals &amp; Assists per Match</h2><p>Who scored and assisted each game</p></div>
+  <div id="gaView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+    <div class="shead">
+      <div class="num">3</div>
+      <h2 class="sec-title">Goals &amp; Assists per Match</h2>
+      <p>Who scored and assisted each game</p>
+    </div>
     <div class="card">
       <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">12–0</span></div><div class="gl">
         <div class="gc"><b>Usman</b> 4 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
@@ -277,7 +522,47 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
         <div class="gc"><b>Sehaj</b> 3 <span class="g">goals</span> · 4 <span class="a">assists</span></div>
       </div></div>
     </div>
-  </section>
+  </div>
+
+  <footer>Little FC · ⚽ · 2025–26 Season</footer>
 </div>
 
-<footer>Little FC ·
+<script>
+/* ================= NAVIGATION ================= */
+function enterSite(){
+  document.getElementById('menuView').classList.add('hidden');
+  document.body.style.overflow='auto';
+  playMusic();
+}
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.body.style.overflow='hidden';
+
+/* ================= LOFI MUSIC ================= */
+const audio = document.getElementById('lofiAudio');
+const musicBtn = document.getElementById('musicBtn');
+
+function playMusic(){
+  audio.volume = 0.35;
+  audio.play().catch(()=>{});
+  musicBtn.textContent = '🎵';
+  musicBtn.classList.remove('muted');
+}
+
+function toggleMusic(){
+  if(audio.paused){
+    audio.play().catch(()=>{});
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('muted');
+  } else {
+    audio.pause();
+    musicBtn.textContent = '🔇';
+    musicBtn.classList.add('muted');
+  }
+}
+</script>
+</body>
+</html>
