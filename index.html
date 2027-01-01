@@ -118,7 +118,7 @@ tr:hover td{background:#f9fbff}
 .gc.og{background:#fff5f5;border-color:#f6d0d0;color:#a82417;font-style:italic}
 .gc.og b{color:#a82417}
 
-/* COMMENTS */
+/* COMMENTS + REPLIES */
 .comment-form{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem}
 .comment-form input,.comment-form textarea{
   width:100%; border:1.5px solid #e2ebf5; border-radius:14px;
@@ -147,20 +147,61 @@ tr:hover td{background:#f9fbff}
 }
 .comment-head{
   display:flex; align-items:center; justify-content:space-between;
-  gap:.5rem; margin-bottom:.35rem;
+  gap:.5rem; margin-bottom:.35rem; flex-wrap:wrap;
 }
 .comment-name{font-weight:800; font-size:.92rem; color:#0e4a9e}
-.comment-time{font-size:.72rem; color:#93a8bb; font-weight:500}
+.comment-time{font-size:.72rem; color:#93a8bb; font-weight:500; margin-right:.35rem}
 .comment-text{font-size:.9rem; color:#26384a; line-height:1.55; white-space:pre-wrap}
 .comment-empty{color:#93a8bb; font-size:.88rem; font-style:italic; text-align:center; padding:1rem}
 
-.delete-btn{
+.comment-actions{display:flex; align-items:center; gap:.25rem; margin-top:.55rem; flex-wrap:wrap}
+.reply-btn,.delete-btn{
   background:none; border:none; cursor:pointer;
-  font-size:.82rem; color:#b8121a; font-weight:700;
-  padding:.15rem .35rem; border-radius:6px;
-  opacity:.75; transition:opacity .15s ease, background .15s ease;
+  font-size:.76rem; font-weight:700; padding:.2rem .5rem; border-radius:6px;
+  transition:background .15s ease, opacity .15s ease; opacity:.85;
 }
-.delete-btn:hover{opacity:1; background:#fde8e8}
+.reply-btn{color:#0e4a9e}
+.reply-btn:hover{background:#e6effb; opacity:1}
+.delete-btn{color:#b8121a}
+.delete-btn:hover{background:#fde8e8; opacity:1}
+
+.reply-box{
+  margin-top:.7rem; display:none; flex-direction:column; gap:.5rem;
+  padding-top:.7rem; border-top:1px dashed #d8e4f0;
+}
+.reply-box.open{display:flex}
+.reply-box input,.reply-box textarea{
+  width:100%; border:1.5px solid #e2ebf5; border-radius:10px;
+  padding:.6rem .8rem; font-family:'Inter',sans-serif; font-size:.85rem;
+  background:#fff; color:#10202e; outline:none; resize:vertical;
+}
+.reply-box textarea{min-height:60px}
+.reply-box .reply-actions{display:flex; gap:.5rem}
+.reply-submit{
+  background:linear-gradient(145deg,#0e4a9e,#093570);
+  color:#fff; border:none; border-radius:999px;
+  padding:.42rem 1rem; font-family:'Inter',sans-serif;
+  font-weight:700; font-size:.78rem; cursor:pointer;
+}
+.reply-cancel{
+  background:#eef2f7; color:#46607a; border:none; border-radius:999px;
+  padding:.42rem 1rem; font-family:'Inter',sans-serif;
+  font-weight:700; font-size:.78rem; cursor:pointer;
+}
+
+.replies{
+  margin-top:.75rem; padding-left:.9rem;
+  border-left:2px solid #dce7f3;
+  display:flex; flex-direction:column; gap:.55rem;
+}
+.reply-item{
+  background:#fff; border:1px solid #e6eff8;
+  border-radius:11px; padding:.65rem .85rem;
+}
+.reply-head{display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.2rem}
+.reply-name{font-weight:800; font-size:.83rem; color:#0e4a9e}
+.reply-time{font-size:.68rem; color:#93a8bb; font-weight:500}
+.reply-text{font-size:.85rem; color:#2a3c4e; line-height:1.5; white-space:pre-wrap}
 
 footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-top:2rem}
 
@@ -245,7 +286,7 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
         <div class="m-arrow">→</div>
       </button>
       <button class="menu-card" onclick="showView('commentsView')">
-        <div class="m-left"><div class="m-num">4</div><div><div class="m-title">Comments</div><div class="m-desc">Leave a message &amp; see what others said</div></div></div>
+        <div class="m-left"><div class="m-num">4</div><div><div class="m-title">Comments</div><div class="m-desc">Leave a message, reply &amp; see what others said</div></div></div>
         <div class="m-arrow">→</div>
       </button>
     </div>
@@ -291,4 +332,368 @@ footer{text-align:center;color:#8ba0b4;font-size:.78rem;font-weight:500;margin-t
       <table>
         <thead><tr><th>Player</th><th>Clean sheets (+8)</th><th>Conceded (−0.5)</th><th>GK Points</th></tr></thead>
         <tbody>
-          <tr><td><div class="pc"><span class="rk">1</span><div class="av gk">ZE</div><span>Zerik</span><span class="pos gk">GK
+          <tr><td><div class="pc"><span class="rk">1</span><div class="av gk">ZE</div><span>Zerik</span><span class="pos gk">GK</span></div></td><td>2</td><td>55</td><td><span class="badge neg">−11.5</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">2</span><div class="av gk">AN</div><span>Andrei</span><span class="pos gk">GK</span></div></td><td>0</td><td>7</td><td><span class="badge neg">−3.5</span></td></tr>
+          <tr><td><div class="pc"><span class="rk">3</span><div class="av gk">JU</div><span>Justin</span><span class="pos gk">CB/GK</span><span class="tag-loan" style="background:#eef2f7;color:#6b7f92">No GK debut</span></div></td><td>—</td><td>—</td><td><span class="badge z">0</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="matchView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+    <div class="shead"><div class="num">2</div><h2 class="sec-title">Match Log</h2><p>All 8 games · Little FC score first</p></div>
+    <div class="card">
+      <div class="strip">
+        <div class="chip">Played <b>8</b></div>
+        <div class="chip">Wins <b style="color:#17864f">2</b></div>
+        <div class="chip">Losses <b style="color:#b8121a">6</b></div>
+      </div>
+      <div class="mlist">
+        <div class="mrow"><div class="rp w">W</div><div class="mt">Little FC <span class="op">vs Gooner Gang FC</span><span class="sb">Match 1 · 1 own goal by Gooner Gang</span></div><div class="sc wb">12–0</div></div>
+        <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Parttime-FC</span><span class="sb">Match 2</span></div><div class="sc lb">3–30</div></div>
+        <div class="mrow"><div class="rp w">W</div><div class="mt">Little FC <span class="op">vs Gooner Gang FC</span><span class="sb">Match 3 · 1 own goal by Gooner Gang</span></div><div class="sc wb">15–0</div></div>
+        <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Surcandi-FC</span><span class="sb">Match 4</span></div><div class="sc lb">2–7</div></div>
+        <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Zero-Tactics-FC</span><span class="sb">Match 5</span></div><div class="sc lb">1–12</div></div>
+        <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Rangers-FC</span><span class="sb">Match 6</span></div><div class="sc lb">6–13</div></div>
+        <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Lions-FC</span><span class="sb">Match 7</span></div><div class="sc lb">12–13</div></div>
+        <div class="mrow"><div class="rp l">L</div><div class="mt">Little FC <span class="op">vs Tuen-Mun-Rangers-FC</span><span class="sb">Match 8</span></div><div class="sc lb">12–24</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gaView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+    <div class="shead"><div class="num">3</div><h2 class="sec-title">Goals &amp; Assists per Match</h2><p>Who scored and assisted each game</p></div>
+    <div class="card">
+      <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">12–0</span></div><div class="gl">
+        <div class="gc"><b>Usman</b> 4 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+        <div class="gc"><b>Eavan</b> 6 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+        <div class="gc"><b>Vincent</b> 1 <span class="g">goal</span></div>
+        <div class="gc"><b>Leon</b> 2 <span class="a">assists</span></div>
+        <div class="gc og"><b>Gooner Gang FC</b> · 1 own goal (OG)</div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Parttime-FC</span><span class="ss">3–30</span></div><div class="gl">
+        <div class="gc"><b>Sandip</b> 2 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+        <div class="gc"><b>Tevin</b> 1 <span class="g">goal</span> · 2 <span class="a">assists</span></div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Gooner Gang FC</span><span class="ss">15–0</span></div><div class="gl">
+        <div class="gc"><b>Usman</b> 5 <span class="g">goals</span> · 2 <span class="a">assists</span></div>
+        <div class="gc"><b>Eavan</b> 7 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+        <div class="gc"><b>Vincent</b> 2 <span class="a">assists</span></div>
+        <div class="gc"><b>Leon</b> 1 <span class="g">goal</span></div>
+        <div class="gc og"><b>Gooner Gang FC</b> · 1 own goal (OG)</div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Surcandi-FC</span><span class="ss">2–7</span></div><div class="gl">
+        <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
+        <div class="gc"><b>Jaden</b> 1 <span class="g">goal</span></div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Zero-Tactics-FC</span><span class="ss">1–12</span></div><div class="gl">
+        <div class="gc"><b>Sandip</b> 1 <span class="g">goal</span></div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Rangers-FC</span><span class="ss">6–13</span></div><div class="gl">
+        <div class="gc"><b>Justin</b> 1 <span class="g">goal</span></div>
+        <div class="gc"><b>Eavan</b> 1 <span class="g">goal</span></div>
+        <div class="gc"><b>Jaden</b> 3 <span class="g">goals</span></div>
+        <div class="gc"><b>Sandip</b> 2 <span class="g">goals</span> · 3 <span class="a">assists</span></div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Lions-FC</span><span class="ss">12–13</span></div><div class="gl">
+        <div class="gc"><b>Naman</b> 10 <span class="g">goals</span> · 1 <span class="a">assist</span></div>
+        <div class="gc"><b>Tevin</b> 1 <span class="g">goal</span></div>
+        <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
+      </div></div>
+      <div class="mga"><div class="mgh"><span class="ob">vs Tuen-Mun-Rangers-FC</span><span class="ss">12–24</span></div><div class="gl">
+        <div class="gc"><b>Usman</b> 1 <span class="g">goal</span></div>
+        <div class="gc"><b>Shayan</b> 2 <span class="g">goals</span></div>
+        <div class="gc"><b>Naman</b> 6 <span class="g">goals</span> · 2 <span class="a">assists</span></div>
+        <div class="gc"><b>Sehaj</b> 3 <span class="g">goals</span> · 4 <span class="a">assists</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div id="commentsView" class="view">
+    <button class="back-btn" onclick="showView('homeView')">← Back to Menu</button>
+    <div class="shead"><div class="num green">4</div><h2 class="sec-title">Comments</h2><p>Leave a message, reply &amp; see what others said</p></div>
+    <div class="card">
+      <div class="comment-form">
+        <input id="commentName" type="text" placeholder="Your name" maxlength="40">
+        <textarea id="commentText" placeholder="Write your comment..." maxlength="500"></textarea>
+        <button onclick="addComment()">Post Comment</button>
+      </div>
+      <div class="comment-list" id="commentList"></div>
+    </div>
+  </div>
+
+  <footer>Little FC · ⚽ · 2025–26 Season</footer>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+/* ================= FIREBASE CONFIG ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCVRGUszsJlyeI3xsn614a8JXNi19UNBM",
+  authDomain: "little-fc.firebaseapp.com",
+  databaseURL: "https://little-fc-default-rtdb.firebaseio.com/",
+  projectId: "little-fc",
+  storageBucket: "little-fc.firebasestorage.app",
+  messagingSenderId: "772206778274",
+  appId: "1:772206778274:web:8ceae080203047720344fb",
+  measurementId: "G-N97N0LFCME"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const commentsRef = db.ref('comments');
+
+/* ================= ADMIN PASSWORD ================= */
+const ADMIN_PASSWORD = "Little_112017730_FC";
+let adminUnlocked = false;
+let failedAttempts = 0;
+
+/* ================= MUSIC ================= */
+const audio = document.getElementById('lofiAudio');
+const musicBtn = document.getElementById('musicBtn');
+
+audio.volume = 0.35;
+
+function playMusic(){
+  audio.play().then(()=>{
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('muted');
+  }).catch(()=>{
+    musicBtn.textContent = '🎵';
+  });
+}
+playMusic();
+
+function unlockAudioOnce(){
+  if(audio.paused) playMusic();
+  window.removeEventListener('click', unlockAudioOnce);
+  window.removeEventListener('touchstart', unlockAudioOnce);
+  window.removeEventListener('keydown', unlockAudioOnce);
+}
+window.addEventListener('click', unlockAudioOnce);
+window.addEventListener('touchstart', unlockAudioOnce);
+window.addEventListener('keydown', unlockAudioOnce);
+
+function enterSite(){
+  document.getElementById('menuView').classList.add('hidden');
+  document.body.style.overflow='auto';
+  if(audio.paused) playMusic();
+}
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMusic(e){
+  if(e) e.stopPropagation();
+  if(audio.paused){
+    playMusic();
+  } else {
+    audio.pause();
+    musicBtn.textContent = '🔇';
+    musicBtn.classList.add('muted');
+  }
+}
+
+/* ================= PROFANITY FILTER ================= */
+const BLOCKED_WORDS = [
+  "fuck","fucking","fucked","fucker","shit","shitting","shitty",
+  "bitch","bitches","asshole","assholes","bastard","cunt","cunts",
+  "dick","dicks","pussy","whore","slut","sluts",
+  "nigger","niggers","nigga","niggas","faggot","faggots",
+  "retard","retards","kike","spic","chink","wetback"
+];
+
+function maskProfanity(text){
+  if(!text) return text;
+  let clean = String(text);
+  BLOCKED_WORDS.forEach(word => {
+    const regex = new RegExp(`\\b${word}\\b`, 'gi');
+    clean = clean.replace(regex, match => '#'.repeat(match.length));
+  });
+  return clean;
+}
+
+/* ================= SHARED COMMENTS + REPLIES ================= */
+function addComment(){
+  const nameInput = document.getElementById('commentName');
+  const textInput = document.getElementById('commentText');
+  const name = maskProfanity(nameInput.value.trim());
+  const text = maskProfanity(textInput.value.trim());
+
+  const msgBox = document.getElementById('commentMsg');
+  if(msgBox) msgBox.remove();
+
+  if(!name || !text){
+    const msg = document.createElement('div');
+    msg.id = 'commentMsg';
+    msg.style.cssText = 'background:#fde8e8;color:#b8121a;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+    msg.textContent = 'Please enter both your name and a comment.';
+    document.querySelector('.comment-form').prepend(msg);
+    return;
+  }
+
+  commentsRef.push({
+    name: name,
+    text: text,
+    time: firebase.database.ServerValue.TIMESTAMP
+  }).then(()=>{
+    nameInput.value = '';
+    textInput.value = '';
+
+    const ok = document.createElement('div');
+    ok.id = 'commentMsg';
+    ok.style.cssText = 'background:#e3f2ea;color:#0b6b3d;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+    ok.textContent = 'Comment posted!';
+    document.querySelector('.comment-form').prepend(ok);
+    setTimeout(()=>ok.remove(), 2500);
+  }).catch(err => {
+    const msg = document.createElement('div');
+    msg.id = 'commentMsg';
+    msg.style.cssText = 'background:#fde8e8;color:#b8121a;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;font-weight:600;margin-bottom:.8rem;';
+    msg.textContent = 'Could not post comment: ' + err.message;
+    document.querySelector('.comment-form').prepend(msg);
+  });
+}
+
+function formatTime(ts){
+  if(!ts) return '';
+  return new Date(ts).toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+}
+
+function unlockAdmin(){
+  if(adminUnlocked) return true;
+  if(failedAttempts >= 3){
+    alert('Too many failed attempts. Refresh the page to try again.');
+    return false;
+  }
+  const pass = prompt('Enter admin password:');
+  if(pass === ADMIN_PASSWORD){
+    adminUnlocked = true;
+    return true;
+  } else {
+    failedAttempts++;
+    alert('Wrong password. Attempts left: ' + (3 - failedAttempts));
+    return false;
+  }
+}
+
+function deleteComment(key){
+  if(!unlockAdmin()) return;
+  if(!confirm('Delete this comment and its replies permanently?')) return;
+  commentsRef.child(key).remove();
+}
+
+function deleteReply(commentKey, replyKey){
+  if(!unlockAdmin()) return;
+  if(!confirm('Delete this reply permanently?')) return;
+  commentsRef.child(commentKey).child('replies').child(replyKey).remove();
+}
+
+function toggleReplyBox(commentKey){
+  const box = document.getElementById('reply-box-' + commentKey);
+  if(box) box.classList.toggle('open');
+}
+
+function submitReply(commentKey){
+  const nameEl = document.getElementById('reply-name-' + commentKey);
+  const textEl = document.getElementById('reply-text-' + commentKey);
+  const name = maskProfanity(nameEl.value.trim());
+  const text = maskProfanity(textEl.value.trim());
+
+  if(!name || !text){
+    alert('Please enter your name and a reply.');
+    return;
+  }
+
+  commentsRef.child(commentKey).child('replies').push({
+    name: name,
+    text: text,
+    time: firebase.database.ServerValue.TIMESTAMP
+  }).then(()=>{
+    nameEl.value = '';
+    textEl.value = '';
+    document.getElementById('reply-box-' + commentKey).classList.remove('open');
+  }).catch(err => {
+    alert('Could not post reply: ' + err.message);
+  });
+}
+
+commentsRef.orderByChild('time').limitToLast(100).on('value', snapshot => {
+  const list = document.getElementById('commentList');
+  const data = snapshot.val();
+  if(!data){
+    list.innerHTML = '<div class="comment-empty">No comments yet — be the first to post one!</div>';
+    return;
+  }
+  const entries = Object.entries(data).sort((a,b)=>(b[1].time||0)-(a[1].time||0));
+
+  list.innerHTML = entries.map(([key, c]) => {
+    const replyEntries = c.replies
+      ? Object.entries(c.replies).sort((a,b)=>(a[1].time||0)-(b[1].time||0))
+      : [];
+
+    const repliesHtml = replyEntries.length > 0 ? `
+      <div class="replies">
+        ${replyEntries.map(([rKey, r]) => `
+          <div class="reply-item">
+            <div class="reply-head">
+              <span class="reply-name">${escapeHtml(maskProfanity(r.name || ''))}</span>
+              <span>
+                <span class="reply-time">${escapeHtml(formatTime(r.time))}</span>
+                <button class="delete-btn" onclick="deleteReply('${key}','${rKey}')" title="Admin delete">🗑</button>
+              </span>
+            </div>
+            <div class="reply-text">${escapeHtml(maskProfanity(r.text || ''))}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    return `
+      <div class="comment-item">
+        <div class="comment-head">
+          <span class="comment-name">${escapeHtml(maskProfanity(c.name || ''))}</span>
+          <span>
+            <span class="comment-time">${escapeHtml(formatTime(c.time))}</span>
+            <button class="delete-btn" onclick="deleteComment('${key}')" title="Admin delete">🗑</button>
+          </span>
+        </div>
+        <div class="comment-text">${escapeHtml(maskProfanity(c.text || ''))}</div>
+        <div class="comment-actions">
+          <button class="reply-btn" onclick="toggleReplyBox('${key}')">↩ Reply</button>
+        </div>
+        <div class="reply-box" id="reply-box-${key}">
+          <input id="reply-name-${key}" type="text" placeholder="Your name" maxlength="40">
+          <textarea id="reply-text-${key}" placeholder="Write a reply..." maxlength="300"></textarea>
+          <div class="reply-actions">
+            <button class="reply-submit" onclick="submitReply('${key}')">Post Reply</button>
+            <button class="reply-cancel" onclick="toggleReplyBox('${key}')">Cancel</button>
+          </div>
+        </div>
+        ${repliesHtml}
+      </div>
+    `;
+  }).join('');
+});
+
+function escapeHtml(str){
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+document.body.style.overflow='hidden';
+</script>
+</body>
+</html>
